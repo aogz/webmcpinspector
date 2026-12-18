@@ -172,7 +172,7 @@ function CallList() {
 
 export default function Dock() {
   const [tab, setTab] = useState<"activity" | "calls">("activity");
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const activityCount = useInspector((s) => s.activity.length);
   const callCount = useInspector((s) => s.calls.length);
   return (
