@@ -361,6 +361,23 @@
       .powered { display: inline-flex; align-items: center; gap: 8px; }
       .powered a { color: var(--heading); display: inline-flex; }
       .powered svg { height: 15px; width: auto; }
+
+      /* Cursors: you, and agents working on the page */
+      html { overflow-x: clip; }
+      .human-tag { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; font-size: 11.5px; font-weight: 500; line-height: 1; padding: 5px 8px; border-radius: 3px 999px 999px 999px; background: var(--btn-bg); color: var(--btn-fg); opacity: 0; transition: opacity .2s; will-change: transform; }
+      .human-tag.on { opacity: 1; }
+      .agents-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 55; pointer-events: none; }
+      .agent-cursor { position: absolute; left: 0; top: 0; opacity: 0; transition: transform 2.2s cubic-bezier(.45, .05, .2, 1), opacity .6s; will-change: transform; }
+      .agent-cursor.on { opacity: .85; }
+      .agent-cursor .arrow { width: 14px; height: 14px; max-width: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25)); }
+      .agent-cursor .tag { position: absolute; left: 11px; top: 13px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; line-height: 1; padding: 3px 9px 3px 3px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line-strong); color: var(--heading); box-shadow: 0 6px 20px -8px rgba(10, 10, 30, .3); }
+      .agent-cursor.left .tag { left: auto; right: 4px; }
+      .agent-cursor .tag .logo { width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 1px solid rgba(10, 10, 20, .08); display: flex; align-items: center; justify-content: center; }
+      .agent-cursor .tag .logo svg { width: 10px; height: 10px; }
+      .agent-cursor .pulse { position: absolute; left: -8px; top: -8px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--c); opacity: 0; }
+      .agent-cursor.click .pulse { animation: agent-click .6s ease-out; }
+      @keyframes agent-click { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+      @media (hover: none), (pointer: coarse) { .human-tag, .agents-layer { display: none; } }
     </style>
   </head>
   <body>
@@ -738,6 +755,101 @@
             location.href = "/inspect/?url=" + encodeURIComponent(button.getAttribute("data-url"));
           });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+        var human = document.createElement("div");
+        human.className = "human-tag";
+        human.textContent = "Human";
+        human.setAttribute("aria-hidden", "true");
+        document.body.appendChild(human);
+        var px = 0, py = 0, frame = 0;
+        addEventListener("pointermove", function (e) {
+          px = e.clientX; py = e.clientY;
+          human.classList.add("on");
+          if (!frame) frame = requestAnimationFrame(function () {
+            frame = 0;
+            human.style.transform = "translate(" + (px + 14) + "px," + (py + 18) + "px)";
+          });
+        }, { passive: true });
+        document.documentElement.addEventListener("pointerleave", function () { human.classList.remove("on"); });
+
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var logos = Array.prototype.map.call(document.querySelectorAll(".agent .logo"), function (el) { return el.innerHTML; });
+        var AGENTS = [
+          { name: "Claude", color: "#D97757", logo: logos[0] },
+          { name: "Codex", color: "#5b5bff", logo: logos[1] },
+          { name: "Cursor", color: "var(--heading)", logo: logos[2] },
+          { name: "Zed", color: "#084CCF", logo: logos[3] },
+        ];
+        var TARGETS = [
+          ["h1, h2", "reading"],
+          [".try, .btn-primary", "clicking"],
+          [".tool, .finding, .card, .step, .compare-card, .agent", "inspecting"],
+          [".faq summary", "reading"],
+          [".code, .call, .result", "reading"],
+        ];
+        var layer = document.createElement("div");
+        layer.className = "agents-layer";
+        layer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(layer);
+        var busy = {}, targeted = [];
+        var rand = function (a, b) { return a + Math.random() * (b - a); };
+        var pick = function (list) { return list[Math.floor(Math.random() * list.length)]; };
+
+        function candidates() {
+          var out = [];
+          TARGETS.forEach(function (t) {
+            document.querySelectorAll(t[0]).forEach(function (el) {
+              if (el.closest(".site-header") || targeted.indexOf(el) >= 0) return;
+              var r = el.getBoundingClientRect();
+              if (r.width && r.top > 80 && r.bottom < innerHeight - 30) out.push({ el: el, rect: r, action: t[1] });
+            });
+          });
+          return out;
+        }
+
+        function spawn() {
+          var free = AGENTS.filter(function (a) { return !busy[a.name] && a.logo; });
+          var options = candidates();
+          if (layer.childElementCount || !free.length || !options.length || document.hidden) return;
+          var agent = pick(free), target = pick(options), r = target.rect;
+          var ex = Math.min(r.left + r.width * rand(.15, .7), innerWidth - 40);
+          var ey = r.top + r.height * rand(.3, .7);
+          var angle = rand(0, Math.PI * 2), dist = rand(120, 220);
+          var sx = Math.max(20, Math.min(innerWidth - 40, ex + Math.cos(angle) * dist));
+          var sy = Math.max(90, Math.min(innerHeight - 40, ey + Math.sin(angle) * dist));
+          var ox = scrollX, oy = scrollY;
+
+          var el = document.createElement("div");
+          el.className = "agent-cursor" + (ex > innerWidth - 190 ? " left" : "");
+          el.style.setProperty("--c", agent.color);
+          el.innerHTML =
+            '<svg class="arrow" viewBox="0 0 16 16"><path d="M2 1.5 14 7.3 8.6 8.6 6.3 14z" style="fill: var(--c)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>' +
+            '<span class="pulse"></span><span class="tag"><span class="logo">' + agent.logo + "</span>" + agent.name + "</span>";
+          el.style.transform = "translate(" + (sx + ox) + "px," + (sy + oy) + "px)";
+          layer.appendChild(el);
+          busy[agent.name] = true;
+          targeted.push(target.el);
+          void el.offsetWidth;
+          el.classList.add("on");
+          setTimeout(function () { el.style.transform = "translate(" + (ex + ox) + "px," + (ey + oy) + "px)"; }, 50);
+          setTimeout(function () { el.classList.add("click"); }, 2300);
+          setTimeout(function () { el.classList.remove("on"); }, 4200);
+          setTimeout(function () {
+            el.remove();
+            busy[agent.name] = false;
+            targeted.splice(targeted.indexOf(target.el), 1);
+          }, 4900);
+        }
+
+        (function loop() {
+          setTimeout(function () { spawn(); loop(); }, rand(6000, 11000));
+        })();
       })();
     </script>
   </body>
