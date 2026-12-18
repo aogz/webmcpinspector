@@ -22,11 +22,18 @@ const targets = urls.length
 
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".png": "image/png" };
 
+const BOT_WALL =
+  /^(just a moment|attention required|access denied|access to this page has been denied|request blocked|forbidden|are you a robot|bot or not|security check|pardon our interruption|one more step|error page)\b|security checkpoint|captcha/i;
+// DataDome's block page is titled with the bare host name.
+const looksBlocked = (snapshot) => {
+  const title = snapshot.title?.trim() ?? "";
+  const host = new URL(snapshot.url).hostname.replace(/^www\./, "");
+  return !title || BOT_WALL.test(title) || title.toLowerCase() === host;
+};
+
+// One entry per site: the seed list names the page where a site registers its tools, but the page is keyed by host.
 function slug(url) {
-  const u = new URL(url);
-  const host = u.hostname.replace(/^www\./, "");
-  const rest = u.pathname.replace(/\/+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
-  return (rest ? `${host}-${rest}` : host).toLowerCase();
+  return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
 }
 
 function summarizeTool(t) {
@@ -74,6 +81,10 @@ async function scan(browser, url) {
       }
     }
     const { snapshot, report } = await page.evaluate(() => ({ snapshot: window.webmcpInspector.state().snapshot, report: window.webmcpInspector.report() }));
+    // A bot wall has no tools either; without this it would count as a site that offers none.
+    if (!report.toolCount && looksBlocked(snapshot)) {
+      return { status: "error", error: `Blocked by bot protection (${snapshot.title || "empty page"}).` };
+    }
     return {
       status: report.toolCount ? "tools" : "none",
       title: snapshot.title,

@@ -29,10 +29,7 @@ if (!baseCss || !header || !footer) throw new Error("Could not find the header, 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const day = (iso) => new Date(iso).toISOString().slice(0, 10);
 const human = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-const host = (url) => {
-  const u = new URL(url);
-  return u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, "");
-};
+const host = (url) => new URL(url).hostname.replace(/^www\./, "");
 
 const CSS = `
   .page { padding: 72px 0 112px; }
@@ -154,7 +151,7 @@ const methodology = `
   <h2 class="section-title" id="method">How sites are scored</h2>
   <div class="note">
     <p>Each site is opened in WebMCP Inspector in Chrome with WebMCP turned on, through a Webfuse session, and read once its tool list has stopped changing for ten seconds. The inspector then runs the same checks as its Score panel: tool names, descriptions, input schemas, safety hints, hidden text and what MCP clients lose.</p>
-    <p>A site starts at 100 and loses 12 points for each error and 4 for each warning. A is 90 or more, B 75, C 60, D 40, anything lower an F. Sites without any tools have no score. Results reflect the page on the scan date; open a site in the inspector to see it live.</p>
+    <p>A site starts at 100 and loses 12 points for each error and 4 for each warning. A is 90 or more, B 75, C 60, D 40, anything lower an F. Sites without any tools have no score. Sites that block automated browsers, such as behind a bot check, are left out rather than counted as having no tools. Results reflect the page on the scan date; open a site in the inspector to see it live.</p>
   </div>`;
 
 if (scanned) {
@@ -165,7 +162,6 @@ if (scanned) {
       return `<tr><td class="num muted">${i + 1}</td><td><a href="/sites/${s.slug}/">${esc(host(s.url))}</a></td><td><span class="grade ${s.grade}">${s.grade}</span></td><td class="num">${s.score}</td><td class="num">${s.tools.length}</td><td class="num wide">${errors}</td><td class="num wide">${warnings}</td></tr>`;
     })
     .join("");
-  const share = Math.round((withTools.length / scanned) * 100);
   const toolSets = new Map();
   for (const s of withTools) {
     const key = s.tools.map((t) => t.name).sort().join(",");
@@ -176,11 +172,11 @@ if (scanned) {
     ? ` ${shared.length} of them register the same ${shared[0].tools.length} tools${shared[0].tools.some((t) => t.name === "get_ucp_profile") ? ", the set Shopify adds to every storefront" : ""}, so they score alike.`
     : "";
   const top = withTools[0];
-  const description = `${withTools.length} of ${scanned} popular websites register WebMCP tools for AI agents. See each site's tools, grade and the problems agents hit, scanned with WebMCP Inspector.`;
+  const description = `The WebMCP tools ${withTools.length} websites give AI agents, graded: each site's tools, score and the problems agents hit, scanned with WebMCP Inspector.`;
   const body = `
     <p class="kicker">Leaderboard</p>
     <h1>Which websites are agent&#8209;ready?</h1>
-    <p class="lead">We opened ${scanned} websites in WebMCP Inspector and graded the tools they give AI agents. ${withTools.length} of them (${share}%) register WebMCP tools today${top ? `; the best score is ${esc(host(top.url))} with ${top.grade} (${top.score})` : ""}.${sharedNote}</p>
+    <p class="lead">We opened ${scanned} websites in WebMCP Inspector and graded the tools they give AI agents: well-known sites, and sites the <a href="https://webmcp.com/" target="_blank" rel="noopener noreferrer">webmcp.com directory</a> lists as using WebMCP, so the share with tools says nothing about the web as a whole. ${withTools.length} of them register tools${top ? `; the best score is ${esc(host(top.url))} with ${top.grade} (${top.score})` : ""}.${sharedNote}</p>
     <div class="stats">
       <div><b>${scanned}</b><span>sites scanned</span></div>
       <div><b>${withTools.length}</b><span>register WebMCP tools</span></div>
