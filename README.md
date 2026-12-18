@@ -6,7 +6,7 @@ There is no browser extension to install and nothing to change on the site. Past
 
 ![WebMCP Inspector listing the tools of Chrome Labs' flight search demo](./public/webmcpinspector.png)
 
-▶ [Watch the 77-second demo](https://webmcpinspector.com/inspect/demo.mp4): open a page, run a tool, watch the tool list update, then the Score, Agent view, Build, Prompt and Connect your agent panels.
+▶ [Watch the 92-second demo](https://webmcpinspector.com/inspect/demo.mp4) on reebok.com: its 12 WebMCP tools, a catalog search, a tool that opens a product page, then the Score, Agent view, Build, Prompt and Connect your agent panels.
 
 Live: [webmcpinspector.com](https://webmcpinspector.com) · Test page that uses every WebMCP feature: [`kitchen-sink.html`](https://webmcpinspector.com/inspect/fixtures/kitchen-sink.html)
 
