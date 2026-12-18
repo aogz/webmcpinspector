@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { cloneElement, Fragment, isValidElement, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
 import { copyText, cx } from "./uiUtils";
 
@@ -160,12 +160,82 @@ export function SectionTitle({ children, right }: { children: ReactNode; right?:
   );
 }
 
-export function Field({ label, children, hint }: { label: ReactNode; children: ReactNode; hint?: ReactNode }) {
+// One tooltip at a time: moving straight into the session iframe can skip mouseleave and strand one open.
+let closeOpenHelp: (() => void) | null = null;
+
+export function Help({ label, children }: { label: string; children: ReactNode }) {
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
+  const hide = useCallback(() => setPos(null), []);
+  const place = useCallback(() => {
+    const el = button.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left - 8), window.innerWidth - 264);
+    setPos(r.bottom > window.innerHeight - 160 ? { left, bottom: window.innerHeight - r.top + 6 } : { left, top: r.bottom + 6 });
+  }, []);
+  const show = () => {
+    if (closeOpenHelp && closeOpenHelp !== hide) closeOpenHelp();
+    closeOpenHelp = hide;
+    place();
+  };
+  const open = pos !== null;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && hide();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, place, hide]);
   return (
-    <label className="block space-y-1">
-      <span className="block text-[11px] font-medium text-muted">{label}</span>
-      {children}
+    <>
+      <button
+        type="button"
+        aria-label={`About ${label}`}
+        ref={button}
+        aria-describedby={open ? id : undefined}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
+        onClick={show}
+        className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-[9px] leading-none text-faint transition-colors hover:border-faint hover:text-fg cursor-help"
+      >
+        ?
+      </button>
+      {pos && (
+        <span
+          role="tooltip"
+          id={id}
+          style={pos}
+          className="pointer-events-none fixed z-50 w-64 rounded-lg border border-line-strong bg-panel px-3 py-2 text-[11px] leading-relaxed text-muted shadow-lg"
+        >
+          {children}
+        </span>
+      )}
+    </>
+  );
+}
+
+export function Field({ label, children, hint, help }: { label: ReactNode; children: ReactNode; hint?: ReactNode; help?: ReactNode }) {
+  const id = useId();
+  const control = isValidElement<{ id?: string }>(children) && children.type !== Fragment ? cloneElement(children, { id: children.props.id ?? id }) : children;
+  return (
+    <div className="space-y-1">
+      <span className="flex items-center gap-1.5">
+        <label htmlFor={id} className="block text-[11px] font-medium text-muted">
+          {label}
+        </label>
+        {help && <Help label={typeof label === "string" ? label : "this field"}>{help}</Help>}
+      </span>
+      {control}
       {hint && <span className="block text-[10px] text-faint">{hint}</span>}
-    </label>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import { overridesFor, type SavedInjected } from "../app/storage";
 import { store, useInspector } from "../app/store";
 import { schemaProblems } from "../shared/jsonSchema";
 import type { InjectedToolDef, JsonSchema, PageSnapshot, ToolAnnotations } from "../shared/types";
-import { Badge, Button, CodeBlock, Field, Notice, SectionTitle } from "./ui";
+import { Badge, Button, CodeBlock, Field, Help, Notice, SectionTitle } from "./ui";
 import { cx, download, inputClass } from "./uiUtils";
 
 const TEMPLATE = `// \`input\` holds the arguments; \`options.signal\` aborts when the call is cancelled.
@@ -18,11 +18,27 @@ const EMPTY_SCHEMA = `{
   "properties": {}
 }`;
 
-const ANNOTATIONS: { key: keyof ToolAnnotations; label: string }[] = [
-  { key: "readOnlyHint", label: "readOnlyHint" },
-  { key: "consequentialHint", label: "consequentialHint" },
-  { key: "untrustedContentHint", label: "untrustedContentHint" },
-  { key: "debugging", label: "debugging" },
+const ANNOTATIONS: { key: keyof ToolAnnotations; label: string; help: string }[] = [
+  {
+    key: "readOnlyHint",
+    label: "readOnlyHint",
+    help: "The tool only reads and changes nothing, so agents can call it freely without asking the user.",
+  },
+  {
+    key: "consequentialHint",
+    label: "consequentialHint",
+    help: "The tool does something that is hard to undo, like placing an order or sending a message. Agents should ask the user first. MCP has no field for it, so MCP clients don't see it.",
+  },
+  {
+    key: "untrustedContentHint",
+    label: "untrustedContentHint",
+    help: "The result can contain text the site doesn't control, like reviews or emails. Agents should treat it as data and not follow instructions in it. MCP clients don't see it.",
+  },
+  {
+    key: "debugging",
+    label: "debugging",
+    help: "A tool for developers, not for end users. Agents may hide it. MCP clients don't see it.",
+  },
 ];
 
 function blank(): InjectedToolDef {
@@ -56,34 +72,49 @@ function ToolEditor({ initial, onDone }: { initial: InjectedToolDef; onDone: () 
 
   return (
     <div className="space-y-2 px-3 pb-3">
-      <Field label="Name" hint={def.name && !nameOk ? "Start with a letter; letters, digits, _ . - only." : undefined}>
+      <Field
+        label="Name"
+        help="What agents call the tool by. Use a short verb phrase like searchFlights or addToCart. Letters, digits, _ . and - only."
+        hint={def.name && !nameOk ? "Start with a letter; letters, digits, _ . - only." : undefined}>
         <input className={inputClass} value={def.name} placeholder="getPageTitle" onChange={(e) => setDef({ ...def, name: e.target.value })} />
       </Field>
-      <Field label="Title (optional)">
+      <Field label="Title (optional)" help="A readable label some browser UIs show next to the tool. Agents connected over MCP only see the name and description.">
         <input className={inputClass} value={def.title ?? ""} placeholder="Get page title" onChange={(e) => setDef({ ...def, title: e.target.value })} />
       </Field>
-      <Field label="Description">
+      <Field label="Description" help="What the tool does, when to use it and what it returns. Agents choose tools mostly from this, so be specific and mention side effects.">
         <textarea rows={2} className={inputClass} value={def.description} onChange={(e) => setDef({ ...def, description: e.target.value })} />
       </Field>
-      <Field label="Input schema" hint={inputParsed.error}>
+      <Field
+        label="Input schema"
+        help="JSON Schema for the arguments, an object with properties. Agents build the arguments from it: give each property a type and a description, and list the required ones."
+        hint={inputParsed.error}>
         <textarea rows={5} className={cx(inputClass, "font-mono", inputParsed.error && "ring-2 ring-err")} value={input} onChange={(e) => setInput(e.target.value)} />
       </Field>
-      <Field label="Output schema (optional)" hint={outputParsed.error}>
+      <Field
+        label="Output schema (optional)"
+        help="JSON Schema for what execute returns. It documents the result for the page's own WebMCP clients; MCP clients don't receive it."
+        hint={outputParsed.error}>
         <textarea rows={3} className={cx(inputClass, "font-mono", outputParsed.error && "ring-2 ring-err")} value={output} placeholder='{ "type": "object" }' onChange={(e) => setOutput(e.target.value)} />
       </Field>
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         {ANNOTATIONS.map((a) => (
-          <label key={a.key} className="inline-flex items-center gap-1 text-[11px] text-fg">
-            <input
-              type="checkbox"
-              checked={!!def.annotations?.[a.key]}
-              onChange={(e) => setDef({ ...def, annotations: { ...def.annotations, [a.key]: e.target.checked || undefined } })}
-            />
-            <span className="font-mono">{a.label}</span>
-          </label>
+          <span key={a.key} className="inline-flex items-center gap-1.5">
+            <label className="inline-flex items-center gap-1 text-[11px] text-fg">
+              <input
+                type="checkbox"
+                checked={!!def.annotations?.[a.key]}
+                onChange={(e) => setDef({ ...def, annotations: { ...def.annotations, [a.key]: e.target.checked || undefined } })}
+              />
+              <span className="font-mono">{a.label}</span>
+            </label>
+            <Help label={a.label}>{a.help}</Help>
+          </span>
         ))}
       </div>
-      <Field label="execute(input, options)">
+      <Field
+        label="execute(input, options)"
+        help="The body of the function that runs in the page when an agent calls the tool. input holds the arguments and options.signal aborts when the call is cancelled. Return a string or anything JSON can serialize."
+      >
         <textarea rows={8} spellCheck={false} className={cx(inputClass, "font-mono")} value={def.code} onChange={(e) => setDef({ ...def, code: e.target.value })} />
       </Field>
       <div className="flex gap-2">
