@@ -19,7 +19,7 @@ import type { FormAttrUpdate, FormInfo, InspectedTool, PageSnapshot, RuntimeInfo
 import ArgEditor from "./ArgEditor";
 import ResultView from "./ResultView";
 import { Badge, Button, CodeBlock, Field, Notice, SectionTitle, Tabs } from "./ui";
-import { inputClass } from "./uiUtils";
+import { cx, inputClass } from "./uiUtils";
 
 const SOURCE_LABEL: Record<InspectedTool["source"], string> = {
   imperative: "Script",
@@ -45,8 +45,12 @@ export function AnnotationBadges({ tool }: { tool: InspectedTool }) {
   );
 }
 
-const cardClass = (open: boolean) =>
-  open ? "border-b border-line bg-accent-soft shadow-[inset_2px_0_0_var(--accent)]" : "border-b border-line";
+// The rest of the list dims through `.card-list` in index.css.
+const cardProps = (open: boolean) => ({
+  "data-card": "",
+  "data-open": open ? "" : undefined,
+  className: cx("border-b border-line transition-opacity duration-150", open && "shadow-[inset_2px_0_0_var(--accent)]"),
+});
 
 /** Scrolls a card that was just opened into view: all of it when it fits, else its top. */
 function useRevealWhenOpened(open: boolean) {
@@ -73,7 +77,7 @@ function ToolCard({ tool }: { tool: InspectedTool }) {
   const errors = useMemo(() => validate(args, tool.inputSchema), [args, tool.inputSchema]);
 
   return (
-    <div ref={ref} className={cardClass(open)}>
+    <div ref={ref} {...cardProps(open)}>
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -210,7 +214,7 @@ function FormCard({ form }: { form: FormInfo }) {
   };
 
   return (
-    <div ref={ref} className={cardClass(open)}>
+    <div ref={ref} {...cardProps(open)}>
       <div className="flex items-start gap-2 px-3 py-2">
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex-1 min-w-0 flex items-start gap-2 text-left cursor-pointer">
           {open ? <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" /> : <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" />}
@@ -362,7 +366,7 @@ export default function ToolsPanel({ snapshot }: { snapshot: PageSnapshot | null
   const toolForms = snapshot.forms.filter((f) => f.toolname && matches(`${f.label} ${f.toolname}`));
 
   return (
-    <div>
+    <div className="card-list">
       <div className="flex items-center gap-2 px-3 py-2 border-b border-line">
         <div className="relative flex-1">
           <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-faint" />

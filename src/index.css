@@ -143,6 +143,11 @@ body {
   stroke-width: 1.5;
 }
 
+/* With a tool or form open, the rest of the list steps back; hovering or focusing one brings it back. */
+.card-list:has(> [data-card][data-open]) > [data-card]:not([data-open], :hover, :focus-within) {
+  opacity: 0.45;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
