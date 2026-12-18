@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Github, Monitor, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from "lucide-react";
+import { AlertTriangle, Github, LoaderCircle, Monitor, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from "lucide-react";
 import { DEFAULT_URLS, readString, STORAGE_KEYS, writeString } from "./app/storage";
 import { store, useInspector } from "./app/store";
 import AgentViewPanel from "./components/AgentViewPanel";
@@ -71,6 +71,25 @@ function SessionOverlay() {
             </div>
           </>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** Dims the page while the inspector waits for its first snapshot. Clicks still reach the page. */
+function ReadingOverlay() {
+  const reading = useInspector((s) => s.status === "live" && s.extension === "waiting");
+  return (
+    <div
+      aria-hidden={!reading}
+      className={cx(
+        "pointer-events-none absolute inset-0 flex items-center justify-center bg-bg/40 transition-opacity duration-300",
+        reading ? "opacity-100 delay-150" : "opacity-0",
+      )}
+    >
+      <div role="status" className="flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-muted shadow-sm">
+        <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
+        Reading the page's WebMCP tools…
       </div>
     </div>
   );
@@ -239,6 +258,7 @@ export default function App() {
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="relative min-h-0 flex-1">
           <iframe id="webfuse-container" className="h-full w-full border-0" title="Webfuse session" />
+          <ReadingOverlay />
           <SessionOverlay />
           <ConnectAgent open={agentOpen} onOpenChange={setAgentOpen} />
         </div>

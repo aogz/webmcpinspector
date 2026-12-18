@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   ChevronDown,
@@ -45,8 +45,26 @@ export function AnnotationBadges({ tool }: { tool: InspectedTool }) {
   );
 }
 
+const cardClass = (open: boolean) =>
+  open ? "border-b border-line bg-accent-soft shadow-[inset_2px_0_0_var(--accent)]" : "border-b border-line";
+
+/** Scrolls a card that was just opened into view: all of it when it fits, else its top. */
+function useRevealWhenOpened(open: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const frame = requestAnimationFrame(() =>
+      ref.current?.scrollIntoView?.({ block: "nearest", behavior: smooth ? "smooth" : "auto" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+  return ref;
+}
+
 function ToolCard({ tool }: { tool: InspectedTool }) {
   const [open, setOpen] = useState(false);
+  const ref = useRevealWhenOpened(open);
   const [view, setView] = useState<"run" | "input" | "output" | "raw">("run");
   const [args, setArgs] = useState<Record<string, unknown>>({});
   const [timeout, setTimeoutMs] = useState(DEFAULT_TIMEOUT_MS);
@@ -55,7 +73,7 @@ function ToolCard({ tool }: { tool: InspectedTool }) {
   const errors = useMemo(() => validate(args, tool.inputSchema), [args, tool.inputSchema]);
 
   return (
-    <div className="border-b border-line">
+    <div ref={ref} className={cardClass(open)}>
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -164,6 +182,7 @@ function ToolCard({ tool }: { tool: InspectedTool }) {
 
 function FormCard({ form }: { form: FormInfo }) {
   const [open, setOpen] = useState(false);
+  const ref = useRevealWhenOpened(open);
   const [draft, setDraft] = useState(() => ({
     toolname: form.toolname,
     tooldescription: form.tooldescription,
@@ -191,7 +210,7 @@ function FormCard({ form }: { form: FormInfo }) {
   };
 
   return (
-    <div className="border-b border-line">
+    <div ref={ref} className={cardClass(open)}>
       <div className="flex items-start gap-2 px-3 py-2">
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex-1 min-w-0 flex items-start gap-2 text-left cursor-pointer">
           {open ? <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" /> : <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" />}
