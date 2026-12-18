@@ -1,36 +1,55 @@
 name: News draft
 
+# Every day, add the new WebMCP news to this week's draft issue on its own branch, and keep one pull request open
+# for it. Edits made on that branch are kept: the collector only appends. Merging after removing `draft: true`
+# publishes the issue.
 on:
   schedule:
-    - cron: "0 7 * * 4"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
 
+concurrency: news-draft
+
 jobs:
   draft:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - id: collect
+      - name: Check out this week's draft branch
+        id: branch
         run: |
-          node scripts/collect-news.mjs --days 7 | tee collect.log
-          echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
-      # Opens (or updates) a pull request with the draft; it goes live only after someone edits it and drops `draft: true`.
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          branch: news/${{ steps.collect.outputs.date }}
-          add-paths: content/news/
-          commit-message: Draft WebMCP news for ${{ steps.collect.outputs.date }}
-          title: "WebMCP news draft: ${{ steps.collect.outputs.date }}"
-          body: |
-            This week's candidates, collected from news and blog feeds. To publish:
-
-            1. Keep the items worth reading and delete the rest.
-            2. Replace each "Your take." with a sentence or two of your own, and write the title and summary.
-            3. Remove `draft: true`, then merge.
+          date=$(node scripts/collect-news.mjs --issue-date)
+          branch="news/$date"
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git checkout -B "$branch" "origin/$branch"
+          else
+            git checkout -b "$branch"
+          fi
+      - name: Collect news
+        run: node scripts/collect-news.mjs --days 3
+      - name: Commit and open the pull request
+        run: |
+          [ -z "$(git status --porcelain content/news)" ] && { echo "Nothing new."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/news
+          git commit -m "Add the latest WebMCP news to the ${{ steps.branch.outputs.date }} draft"
+          git push origin "${{ steps.branch.outputs.name }}"
+          if [ -z "$(gh pr list --head "${{ steps.branch.outputs.name }}" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "${{ steps.branch.outputs.name }}" \
+              --title "WebMCP news: ${{ steps.branch.outputs.date }}" \
+              --body "New items are added here every day until the issue comes out. To publish: keep the items worth reading, replace each \"Your take.\" with a sentence or two of your own, write the title and summary, remove \`draft: true\`, then merge."
+          fi

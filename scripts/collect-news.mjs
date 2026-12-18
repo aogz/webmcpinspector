@@ -1,7 +1,8 @@
-// Collects WebMCP news into a draft digest for a human to curate.
-// Usage: node scripts/collect-news.mjs [--days N]
-// Writes content/news/<today>.md with `draft: true`: add a sentence or two on each item worth keeping, delete the
-// rest, then remove the draft line to publish it on the next deploy.
+// Collects WebMCP news into this week's draft issue for a human to curate. Run daily.
+// Usage: node scripts/collect-news.mjs [--days N] | --issue-date
+// Adds new items to content/news/<next Thursday>.md (draft: true), keeping whatever was already edited there. Add a
+// sentence or two on each item worth keeping, delete the rest, then remove the draft line to publish it.
+// Every link the draft has ever offered is kept in a comment at its end, so a deleted item does not come back.
 import fs from "node:fs";
 
 const DIR = "content/news";
@@ -67,12 +68,39 @@ function canonical(url) {
 }
 const titleKey = (t) => t.toLowerCase().replace(/\s+[-|–—]\s+[^-|–—]+$/, "").replace(/[^a-z0-9]+/g, " ").trim();
 
-const published = (fs.existsSync(DIR) ? fs.readdirSync(DIR) : [])
+const SEEN = /\n?<!-- seen:([\s\S]*?)-->\n?/;
+const isDraft = (text) => /^draft: true$/m.test(text);
+const ymd = (d) => new Date(d).toISOString().slice(0, 10);
+
+// Issues come out on Thursdays; a Thursday whose issue is already published hands over to the next one.
+function issueFile() {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + ((4 - d.getUTCDay() + 7) % 7));
+  for (;;) {
+    const file = `${DIR}/${ymd(d)}.md`;
+    if (!fs.existsSync(file) || isDraft(fs.readFileSync(file, "utf8"))) return { file, date: ymd(d) };
+    d.setUTCDate(d.getUTCDate() + 7);
+  }
+}
+
+if (process.argv.includes("--issue-date")) {
+  console.log(issueFile().date);
+  process.exit(0);
+}
+
+const everything = (fs.existsSync(DIR) ? fs.readdirSync(DIR) : [])
   .filter((f) => f.endsWith(".md"))
   .map((f) => fs.readFileSync(`${DIR}/${f}`, "utf8"))
-  .filter((text) => !/^draft: true$/m.test(text))
   .join("\n");
-const seenUrls = new Set([...published.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => canonical(m[1])));
+const seenUrls = new Set([
+  ...[...everything.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => canonical(m[1])),
+  ...[...everything.matchAll(/<!-- seen:([\s\S]*?)-->/g)].flatMap((m) => m[1].split("\n").filter(Boolean)),
+]);
+// The same story arrives under several addresses (Google News, Bing, the publisher), so titles count as seen too.
+const seenTitles = new Set([
+  ...[...everything.matchAll(/^### \[(.+?)\]\(/gm)].map((m) => titleKey(m[1])),
+  ...[...seenUrls].filter((k) => k.startsWith("title: ")).map((k) => k.slice(7)),
+]);
 
 const items = [];
 for (const feed of FEEDS) {
@@ -104,57 +132,74 @@ const byTitle = new Set();
 for (const it of items.sort((a, b) => b.date - a.date)) {
   const key = canonical(it.url);
   const tk = titleKey(it.title);
-  if (seenUrls.has(key) || byUrl.has(key) || byTitle.has(tk)) continue;
+  if (seenUrls.has(key) || seenTitles.has(tk) || byUrl.has(key) || byTitle.has(tk)) continue;
   byUrl.set(key, it);
   byTitle.add(tk);
 }
 
 let commits = [];
 try {
-  commits = parseFeed(await get(SPEC_COMMITS)).filter((c) => c.date >= since && !/^merge /i.test(c.title));
+  commits = parseFeed(await get(SPEC_COMMITS)).filter(
+    (c) => c.date >= since && !/^merge /i.test(c.title) && !seenUrls.has(canonical(c.url)),
+  );
 } catch (err) {
   console.warn(`skipped spec commits: ${err.message}`);
 }
 
-const today = new Date().toISOString().slice(0, 10);
-const fmt = (d) => new Date(d).toISOString().slice(0, 10);
-const md = [
-  "---",
-  `title: "WebMCP this week: ${today}"`,
-  `date: ${today}`,
-  'summary: "One line on what mattered this week. Search engines and AI answers show it."',
-  "draft: true",
-  "---",
-  "",
-  "<!-- Keep the items worth reading, give each a sentence or two of your own, delete the rest, then remove `draft: true`. -->",
-  "",
-  "## News and posts",
-  "",
-  ...[...byUrl.values()].flatMap((it) => [
-    `### [${it.title.replace(/[[\]]/g, "")}](${it.url})`,
-    "",
-    `${it.source} · ${fmt(it.date)}${it.hn && it.hn !== it.url ? ` · [discussion](${it.hn})` : ""}`,
-    "",
-    `Your take.${it.text ? ` (Feed summary: ${it.text.slice(0, 280)})` : ""}`,
-    "",
-  ]),
-  "## Spec changes",
-  "",
-  ...(commits.length
-    ? commits.map((c) => `- [${c.title}](${c.url}) (${fmt(c.date)})`)
-    : ["- No changes to the spec this week."]),
-  "",
-].join("\n");
-
-if (!byUrl.size && !commits.length) {
+const news = [...byUrl.values()];
+if (!news.length && !commits.length) {
   console.log(`Nothing new about WebMCP in the last ${days} days.`);
   process.exit(0);
 }
-const file = `${DIR}/${today}.md`;
-if (fs.existsSync(file) && !/^draft: true$/m.test(fs.readFileSync(file, "utf8"))) {
-  console.error(`${file} is already published; not overwriting it.`);
-  process.exit(1);
+
+const itemBlock = (it) =>
+  [
+    `### [${it.title.replace(/[[\]]/g, "")}](${it.url})`,
+    "",
+    `${it.source} · ${ymd(it.date)}${it.hn && it.hn !== it.url ? ` · [discussion](${it.hn})` : ""}`,
+    "",
+    `Your take.${it.text ? ` (Feed summary: ${it.text.slice(0, 280)})` : ""}`,
+    "",
+  ].join("\n");
+const commitLine = (c) => `- [${c.title}](${c.url}) (${ymd(c.date)})`;
+const NO_SPEC = "- No changes to the spec this week.";
+
+const { file, date } = issueFile();
+let md = fs.existsSync(file)
+  ? fs.readFileSync(file, "utf8")
+  : [
+      "---",
+      `title: "WebMCP this week: ${date}"`,
+      `date: ${date}`,
+      'summary: "One line on what mattered this week. Search engines and AI answers show it."',
+      "draft: true",
+      "---",
+      "",
+      "<!-- Keep the items worth reading, give each a sentence or two of your own, delete the rest, then remove `draft: true`. -->",
+      "",
+      "## News and posts",
+      "",
+      "## Spec changes",
+      "",
+      NO_SPEC,
+      "",
+    ].join("\n");
+
+const seen = new Set((md.match(SEEN)?.[1] ?? "").split("\n").filter(Boolean));
+md = md.replace(SEEN, "\n").trimEnd() + "\n";
+if (news.length) {
+  const at = md.indexOf("## Spec changes");
+  const block = news.map(itemBlock).join("\n") + "\n";
+  md = at < 0 ? `${md}\n## News and posts\n\n${block}` : `${md.slice(0, at)}${block}${md.slice(at)}`;
 }
+if (commits.length) {
+  if (!md.includes("## Spec changes")) md += "\n## Spec changes\n\n";
+  md = md.replace(`${NO_SPEC}\n`, "").trimEnd() + "\n" + commits.map(commitLine).join("\n") + "\n";
+}
+for (const it of [...news, ...commits]) seen.add(canonical(it.url));
+for (const it of news) seen.add(`title: ${titleKey(it.title)}`);
+md += `\n<!-- seen:\n${[...seen].sort().join("\n")}\n-->\n`;
+
 fs.mkdirSync(DIR, { recursive: true });
 fs.writeFileSync(file, md);
-console.log(`${file}: ${byUrl.size} items, ${commits.length} spec commits from the last ${days} days`);
+console.log(`${file}: added ${news.length} items and ${commits.length} spec commits`);

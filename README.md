@@ -201,7 +201,7 @@ The app and the extension speak a versioned protocol (`src/shared/protocol.ts`).
 | `npm run typecheck` | TypeScript |
 | `npm run build:site` | Build the leaderboard, news pages, news feed and sitemap into `dist-site/` |
 | `npm run scan` | Scan the sites in `data/sites.txt` (or the URLs you pass) with the live inspector and save the results to `data/sites.json`. Add `-- --local` to scan with your local `dist/` build instead |
-| `npm run news` | Collect the last week's WebMCP news into a draft in `content/news/` |
+| `npm run news` | Add the last week's new WebMCP news to this week's draft in `content/news/` |
 
 CI (`.github/workflows/ci.yml`) runs lint, tests and the build on every push and pull request, and keeps the built extension as an artifact.
 
@@ -210,7 +210,7 @@ CI (`.github/workflows/ci.yml`) runs lint, tests and the build on every push and
 `/sites/` ranks popular websites by the tools they give agents, with a page per site that has tools. `/news/` is a hand-curated WebMCP digest with an RSS feed at `/news/feed.xml`. Both are static pages that `npm run build:site` generates from `data/sites.json` and `content/news/*.md` at build time.
 
 - **Rescanning.** `npm run scan` opens each site in the inspector in Chrome with WebMCP turned on, waits until the tool list has been stable for ten seconds, and stores the tools, the score and the findings. A failed scan keeps the site's last good result. Commit `data/sites.json` to publish.
-- **News.** Every Thursday, `.github/workflows/news-draft.yml` collects the week's items from Google News, Bing News, DEV, Medium, Hacker News, the Chrome developer blog and the spec's commits, and opens a pull request with a draft. Keep the items worth reading, add a sentence or two on each, write the title and summary, remove `draft: true` and merge. Drafts are never published. The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+- **News.** Every day, `.github/workflows/news-draft.yml` collects new items from Google News, Bing News, DEV, Medium, Hacker News, the Chrome developer blog and the spec's commits, and adds them to that week's draft issue (dated the coming Thursday) on a `news/<date>` branch with one open pull request. It only appends, so your edits on the branch stay, and an item you delete does not come back. To publish, keep the items worth reading, add a sentence or two on each, write the title and summary, remove `draft: true` and merge. Drafts are never published. The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
 ### Docker
 
