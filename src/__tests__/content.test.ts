@@ -8,6 +8,28 @@ type Msg = Record<string, unknown> & { type: string };
 const sent: Msg[] = [];
 let onMessage: (...args: unknown[]) => void = () => {};
 
+function fakeWidget(outbox: Msg[], onCreated?: (cb: () => void) => void) {
+  return {
+    isInsideSession: true,
+    initSpace: async () => ({}),
+    currentSession: {
+      sendMessage: (m: Msg) => outbox.push(m),
+      on: (event: string, cb: (...args: unknown[]) => void) => {
+        if (event === "message") onMessage = cb;
+        if (event === "session_created") onCreated?.(cb as () => void);
+      },
+    },
+  };
+}
+
+// A <div> stands in for surfly.js's iframe: the content script only asks whether it is still in the document.
+function addApiFrame() {
+  const frame = document.createElement("div");
+  frame.id = "surfly-api-frame";
+  document.body.appendChild(frame);
+  (window as unknown as { surflyApiFrame: HTMLElement }).surflyApiFrame = frame;
+}
+
 class FakeModelContext extends EventTarget {
   tools = new Map<string, { name: string; description: string; inputSchema?: object; execute: (i: unknown) => unknown; annotations?: object }>();
   registerTool(tool: { name: string; description: string; execute: (i: unknown) => unknown }, options?: { signal?: AbortSignal }) {
@@ -67,16 +89,8 @@ beforeAll(async () => {
     { signal: controller.signal },
   );
   (window as unknown as { __abortCart: () => void }).__abortCart = () => controller.abort();
-  (window as unknown as { webfuse: unknown }).webfuse = {
-    isInsideSession: true,
-    initSpace: async () => ({}),
-    currentSession: {
-      sendMessage: (m: Msg) => sent.push(m),
-      on: (event: string, cb: (...args: unknown[]) => void) => {
-        if (event === "message") onMessage = cb;
-      },
-    },
-  };
+  (window as unknown as { webfuse: unknown }).webfuse = fakeWidget(sent);
+  addApiFrame();
   await import("../extension/content");
   await tick(50);
 });
@@ -171,5 +185,26 @@ describe("content script", () => {
     onMessage({ type: "webmcp:cancel", v: 2, requestId: "r2" });
     await tick(10);
     expect(last("webmcp:execute-result")!.outcome).toMatchObject({ requestId: "r2", ok: false, aborted: true });
+  });
+
+  it("reconnects when the page drops the widget's frame, as React does after a hydration error", async () => {
+    document.getElementById("surfly-api-frame")!.remove();
+    await tick(50);
+    expect((window as unknown as { webfuse: object }).webfuse).not.toHaveProperty("isInsideSession");
+    expect(document.querySelectorAll('script[src="https://webfu.se/surfly.js"]').length).toBe(1);
+
+    const resent: Msg[] = [];
+    let created = () => {};
+    addApiFrame();
+    (window as unknown as { webfuse: unknown }).webfuse = fakeWidget(resent, (cb) => (created = cb));
+    await tick(300);
+    expect(resent.filter((m) => m.type === "webmcp:snapshot")).toHaveLength(1);
+
+    created();
+    await tick(50);
+    expect(resent.filter((m) => m.type === "webmcp:snapshot")).toHaveLength(2);
+    onMessage({ type: "webmcp:execute", v: 2, requestId: "r3", toolName: "searchRecipes", args: { ingredient: "leek" }, timeoutMs: 1000 });
+    await tick(20);
+    expect([...resent].reverse().find((m) => m.type === "webmcp:execute-result")!.outcome).toMatchObject({ requestId: "r3", ok: true });
   });
 });

@@ -5443,9 +5443,9 @@
     },
     "apify.com": {
       "url": "https://apify.com/",
-      "scannedAt": "2026-12-18T13:56:42.730Z",
+      "scannedAt": "2026-12-18T14:33:52.000Z",
       "status": "error",
-      "error": "Registers tools through navigator.modelContext that the inspector does not read inside the Webfuse session yet."
+      "error": "The page does not start inside the Webfuse session: the proxy drops its script-src-elem 'unsafe-inline', so the inline Next.js scripts are blocked and search-actors is never registered."
     },
     "replicate.com": {
       "url": "https://replicate.com/",
@@ -6423,9 +6423,84 @@
     },
     "amplitude.com": {
       "url": "https://amplitude.com/",
-      "scannedAt": "2026-12-18T13:56:41.744Z",
-      "status": "error",
-      "error": "Registers tools through navigator.modelContext that the inspector does not read inside the Webfuse session yet."
+      "scannedAt": "2026-12-18T14:33:40.863Z",
+      "status": "tools",
+      "title": "1 unread message",
+      "finalUrl": "https://amplitude.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "get_amplitude_agent_catalog",
+          "description": "Get Amplitude's catalog of agent-callable resources: MCP servers, the public OpenAPI description, the CLI setup wizard, and published skill libraries. Use this to find a programmatic way into Amplitude data rather than scraping the site.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "get_amplitude_page_as_markdown",
+          "description": "Fetch any page on amplitude.com as Markdown, with navigation, forms, and scripts stripped out. Use this to read a page instead of parsing its HTML.",
+          "source": "imperative",
+          "params": [
+            "path"
+          ],
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "list_amplitude_pages",
+          "description": "Get the llms.txt index of amplitude.com: a categorized list of the site's pages with titles and descriptions. Use this to find which page answers a question before fetching it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "search_amplitude_content",
+          "description": "Full-text search across amplitude.com blog posts, guides, customer stories, and other published content. Returns titles, descriptions, and URLs.",
+          "source": "imperative",
+          "params": [
+            "query",
+            "limit"
+          ],
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 100,
+      "grade": "A",
+      "findings": [
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "get_amplitude_agent_catalog"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "get_amplitude_page_as_markdown"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "list_amplitude_pages"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "search_amplitude_content"
+        }
+      ]
     },
     "beehiiv.com": {
       "url": "https://www.beehiiv.com/",

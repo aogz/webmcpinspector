@@ -60,7 +60,11 @@ interface ExtensionBrowser {
   webfuseSession?: { getSessionInfo?: () => Promise<{ sessionId?: string }> };
 }
 
-const host = window as unknown as { webfuse?: WebfuseInPage; __webmcpInspector?: boolean };
+const host = window as unknown as {
+  webfuse?: WebfuseInPage;
+  surflyApiFrame?: HTMLIFrameElement;
+  __webmcpInspector?: boolean;
+};
 
 const WRAPPED = Symbol("webmcp-inspector-wrapped");
 
@@ -80,6 +84,8 @@ let runtimeNative = false;
 let pendingLifecycle: LifecycleEvent[] = [];
 let scanTimer = 0;
 let lastSignature = "";
+let connection = 0;
+let connected = false;
 
 const docMc = (): ModelContextLike | undefined => (document as unknown as { modelContext?: ModelContextLike }).modelContext;
 const navMc = (): ModelContextLike | undefined => (navigator as unknown as { modelContext?: ModelContextLike }).modelContext;
@@ -591,32 +597,61 @@ function loadWidgetScript() {
   document.head.appendChild(script);
 }
 
-function connect() {
+// surfly.js runs the widget API inside an iframe it appends to <body>. Pages that re-render <body> drop it, as React
+// does after a hydration error (amplitude.com, apify.com): every message after that is posted from a detached window
+// and the session drops it, so the app keeps whatever it got before.
+function widgetLost(): boolean {
+  return host.surflyApiFrame?.isConnected === false;
+}
+
+function reconnectIfLost(): boolean {
+  if (!widgetLost()) return false;
+  connection++;
+  connected = false;
+  host.surflyApiFrame = undefined;
+  host.webfuse = undefined;
+  loadWidgetScript();
+  connect();
+  return true;
+}
+
+function watchPage() {
+  const observer = new MutationObserver(() => {
+    if (!reconnectIfLost() && connected) scheduleScan(400);
+  });
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["toolname", "tooldescription", "toolautosubmit", "toolparamdescription", "toolparamtitle", "name"],
+  });
+  // Safety net for implementations without a change event.
+  window.setInterval(() => {
+    if (!reconnectIfLost() && connected) void scan();
+  }, 4000);
+}
+
+function connect(attempt = connection) {
+  if (attempt !== connection) return;
   if (!host.webfuse?.isInsideSession) {
-    window.setTimeout(connect, 200);
+    window.setTimeout(() => connect(attempt), 200);
     return;
   }
   host.webfuse
     .initSpace(WIDGET_KEY, SPACE_ID, {})
     .then(() => {
+      if (attempt !== connection) return;
       const session = host.webfuse?.currentSession;
       if (!session) {
         console.warn("[WebMCP Inspector] No current session after initSpace.");
         return;
       }
       session.on("message", handle);
+      // Until then the widget drops what it is asked to send, and after a reconnect the app sends no hello to retry.
+      session.on("session_created", () => void scan({ force: true }));
+      connected = true;
       void scan({ force: true });
       void sendSessionInfo();
-
-      const observer = new MutationObserver(() => scheduleScan(400));
-      observer.observe(document.documentElement, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["toolname", "tooldescription", "toolautosubmit", "toolparamdescription", "toolparamtitle", "name"],
-      });
-      // Safety net for implementations without a change event.
-      window.setInterval(() => void scan(), 4000);
     })
     .catch((err) => console.error("[WebMCP Inspector] initSpace failed:", err));
 }
@@ -626,4 +661,5 @@ if (window === window.top && !host.__webmcpInspector) {
   watchRegistry();
   loadWidgetScript();
   connect();
+  watchPage();
 }
