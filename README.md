@@ -199,8 +199,18 @@ The app and the extension speak a versioned protocol (`src/shared/protocol.ts`).
 | `npm test` | Unit tests, panel render tests, and an integration test of the content script in happy-dom |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
+| `npm run build:site` | Build the leaderboard, news pages, news feed and sitemap into `dist-site/` |
+| `npm run scan` | Scan the sites in `data/sites.txt` (or the URLs you pass) with the live inspector and save the results to `data/sites.json`. Add `-- --local` to scan with your local `dist/` build instead |
+| `npm run news` | Collect the last week's WebMCP news into a draft in `content/news/` |
 
 CI (`.github/workflows/ci.yml`) runs lint, tests and the build on every push and pull request, and keeps the built extension as an artifact.
+
+### Leaderboard and news
+
+`/sites/` ranks popular websites by the tools they give agents, with a page per site that has tools. `/news/` is a hand-curated WebMCP digest with an RSS feed at `/news/feed.xml`. Both are static pages that `npm run build:site` generates from `data/sites.json` and `content/news/*.md` at build time.
+
+- **Rescanning.** `npm run scan` opens each site in the inspector in Chrome with WebMCP turned on, waits until the tool list has been stable for ten seconds, and stores the tools, the score and the findings. A failed scan keeps the site's last good result. Commit `data/sites.json` to publish.
+- **News.** Every Thursday, `.github/workflows/news-draft.yml` collects the week's items from Google News, Bing News, DEV, Medium, Hacker News, the Chrome developer blog and the spec's commits, and opens a pull request with a draft. Keep the items worth reading, add a sentence or two on each, write the title and summary, remove `draft: true` and merge. Drafts are never published. The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
 ### Docker
 
@@ -213,7 +223,7 @@ The build also accepts `VITE_SPACE_URL`, `VITE_WIDGET_KEY`, `VITE_SPACE_ID` and 
 
 On Dokploy, set these under the application's **Environment → Build-time Arguments**, not as runtime environment variables, then redeploy. A runtime variable never reaches the built page.
 
-The app is served at `/inspect/`, the landing page at `/`, and a health check at `/healthz`. The image's `HEALTHCHECK` calls `/healthz` on `127.0.0.1`. Orchestrators such as Docker Swarm only switch traffic to a new container once that check passes.
+The app is served at `/inspect/`, the landing page at `/`, the leaderboard at `/sites/`, news at `/news/`, and a health check at `/healthz`. The image's `HEALTHCHECK` calls `/healthz` on `127.0.0.1`. Orchestrators such as Docker Swarm only switch traffic to a new container once that check passes.
 
 ## Project Structure
 
@@ -248,6 +258,14 @@ public/
   extension/manifest.json
   fixtures/kitchen-sink.html
   landing.html
+data/
+  sites.txt               Sites the leaderboard scans
+  sites.json              Scan results
+content/news/             News issues, one Markdown file per issue
+scripts/
+  scan-sites.mjs          Leaderboard scanner
+  collect-news.mjs        News draft collector
+  build-site.mjs          Leaderboard, news, feed and sitemap pages
 ```
 
 ## Related Links

@@ -1,0 +1,36 @@
+name: News draft
+
+on:
+  schedule:
+    - cron: "0 7 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: collect
+        run: |
+          node scripts/collect-news.mjs --days 7 | tee collect.log
+          echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      # Opens (or updates) a pull request with the draft; it goes live only after someone edits it and drops `draft: true`.
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: news/${{ steps.collect.outputs.date }}
+          add-paths: content/news/
+          commit-message: Draft WebMCP news for ${{ steps.collect.outputs.date }}
+          title: "WebMCP news draft: ${{ steps.collect.outputs.date }}"
+          body: |
+            This week's candidates, collected from news and blog feeds. To publish:
+
+            1. Keep the items worth reading and delete the rest.
+            2. Replace each "Your take." with a sentence or two of your own, and write the title and summary.
+            3. Remove `draft: true`, then merge.

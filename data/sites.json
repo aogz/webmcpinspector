@@ -1,0 +1,2768 @@
+{
+  "sites": {
+    "googlechromelabs.github.io-webmcp-tools-demos-react-flightsearch": {
+      "url": "https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/",
+      "scannedAt": "2026-12-18T13:11:55.538Z",
+      "status": "tools",
+      "title": "WebMCP Travel",
+      "finalUrl": "https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "searchFlights",
+          "description": "Searches for flights with the given parameters.",
+          "source": "imperative",
+          "params": [
+            "origin",
+            "destination",
+            "tripType",
+            "outboundDate",
+            "inboundDate",
+            "passengers"
+          ],
+          "annotations": {}
+        }
+      ],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 100,
+      "grade": "A",
+      "findings": [
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "allbirds.com": {
+      "url": "https://www.allbirds.com/",
+      "scannedAt": "2026-12-18T13:11:58.701Z",
+      "status": "tools",
+      "title": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
+      "finalUrl": "https://www.allbirds.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "reebok.com": {
+      "url": "https://www.reebok.com/",
+      "scannedAt": "2026-12-18T13:11:59.703Z",
+      "status": "tools",
+      "title": "Reebok® Official Site | Life is Not a Spectator Sport",
+      "finalUrl": "https://www.reebok.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 2,
+      "candidateForms": 1,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "gymshark.com": {
+      "url": "https://www.gymshark.com/",
+      "scannedAt": "2026-12-18T13:12:12.872Z",
+      "status": "none",
+      "title": "Gymshark Official Store - Gym Clothes & Workout Clothes",
+      "finalUrl": "https://www.gymshark.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "fashionnova.com": {
+      "url": "https://www.fashionnova.com/",
+      "scannedAt": "2026-12-18T13:12:18.054Z",
+      "status": "none",
+      "title": "Fashion Nova | Trendy Clothes for Women, Men & Plus Sizes",
+      "finalUrl": "https://www.fashionnova.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "bombas.com": {
+      "url": "https://bombas.com/",
+      "scannedAt": "2026-12-18T13:12:35.372Z",
+      "status": "none",
+      "title": "Vercel Security Checkpoint",
+      "finalUrl": "https://bombas.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "brooklinen.com": {
+      "url": "https://www.brooklinen.com/",
+      "scannedAt": "2026-12-18T13:12:55.846Z",
+      "status": "tools",
+      "title": "Luxury Bedding, Sheets & Comforters Online | Brooklinen",
+      "finalUrl": "https://www.brooklinen.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 3,
+      "candidateForms": 2,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "2 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "5 cross-origin iframes without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "glossier.com": {
+      "url": "https://www.glossier.com/",
+      "scannedAt": "2026-12-18T13:13:14.335Z",
+      "status": "tools",
+      "title": "Glossier",
+      "finalUrl": "https://www.glossier.com/en-de",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 5,
+      "candidateForms": 4,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "4 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "kyliecosmetics.com": {
+      "url": "https://www.kyliecosmetics.com/",
+      "scannedAt": "2026-12-18T13:20:21.439Z",
+      "status": "error",
+      "error": "The page did not answer."
+    },
+    "rothys.com": {
+      "url": "https://rothys.com/",
+      "scannedAt": "2026-12-18T13:13:35.835Z",
+      "status": "tools",
+      "title": "Rothy's | Washable Shoes & Bags For Women, Men & Kids",
+      "finalUrl": "https://rothys.com/en-de",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 5,
+      "candidateForms": 0,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        }
+      ]
+    },
+    "skims.com": {
+      "url": "https://skims.com/",
+      "scannedAt": "2026-12-18T13:21:51.985Z",
+      "status": "error",
+      "error": "The page did not answer."
+    },
+    "ruggable.com": {
+      "url": "https://ruggable.com/",
+      "scannedAt": "2026-12-18T13:13:53.230Z",
+      "status": "none",
+      "title": "Washable Rugs & Washable Area Rugs by Ruggable | Ruggable US",
+      "finalUrl": "https://ruggable.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 3,
+      "candidateForms": 3,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "3 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "3 cross-origin iframes without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "outdoorvoices.com": {
+      "url": "https://www.outdoorvoices.com/",
+      "scannedAt": "2026-12-18T13:14:12.093Z",
+      "status": "tools",
+      "title": "Outdoor Voices | Activewear & Athletic Apparel for Recreation",
+      "finalUrl": "https://www.outdoorvoices.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 3,
+      "candidateForms": 3,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "3 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        }
+      ]
+    },
+    "untuckit.com": {
+      "url": "https://www.untuckit.com/",
+      "scannedAt": "2026-12-18T13:14:35.621Z",
+      "status": "tools",
+      "title": "UNTUCKit | Casual Shirts & More with the Perfect Fit",
+      "finalUrl": "https://www.untuckit.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 2,
+      "candidateForms": 0,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "2 cross-origin iframes without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "mvmt.com": {
+      "url": "https://www.mvmt.com/",
+      "scannedAt": "2026-12-18T13:23:22.481Z",
+      "status": "error",
+      "error": "The page did not answer."
+    },
+    "chubbiesshorts.com": {
+      "url": "https://www.chubbiesshorts.com/",
+      "scannedAt": "2026-12-18T13:24:53.043Z",
+      "status": "error",
+      "error": "The page did not answer."
+    },
+    "huel.com": {
+      "url": "https://huel.com/",
+      "scannedAt": "2026-12-18T13:15:17.132Z",
+      "status": "none",
+      "title": "Huel DE",
+      "finalUrl": "https://de.huel.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "ridge.com": {
+      "url": "https://ridge.com/",
+      "scannedAt": "2026-12-18T13:15:31.112Z",
+      "status": "none",
+      "title": "Attention Required! | Cloudflare",
+      "finalUrl": "https://ridge.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "tentree.com": {
+      "url": "https://www.tentree.com/",
+      "scannedAt": "2026-12-18T13:15:34.571Z",
+      "status": "tools",
+      "title": "Tentree | Sustainable Clothing—Every Item Plants 10 Trees",
+      "finalUrl": "https://www.tentree.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask_business",
+          "description": "Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery times, privacy, terms, subscriptions, customer service, contact forms and details, opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, pages and articles matched by the question and recognized topics. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, start returns, or submit contact forms. For products, prices and availability, use search_catalog or get_product.\nExamples of questions:\n  - What is your return policy?\n  - How long does shipping to Canada take?\n  - What is your phone number?\n  - Where can I find your customer-service contact form?\n  - What are your hours of operation?\n  - Do you offer gift wrapping?\n",
+          "source": "imperative",
+          "params": [
+            "ask"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "browse_store",
+          "description": "Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\", \"navigate to\" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, returns one page of up to 50 collections in ID order and next_cursor. Each collection-discovery call makes one API request. Pass next_cursor back as cursor without a collection handle to continue; null means the list is exhausted. With a handle, returns products from that collection; use \"all\" for the all-products listing. Product paging is still limited to the first 250 products; collection continuation metadata is not returned for product pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "collection",
+            "cursor",
+            "navigate",
+            "sort_by",
+            "page"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "cancel_cart",
+          "description": "Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "create_cart",
+          "description": "Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.",
+          "source": "imperative",
+          "params": [
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "get_cart",
+          "description": "Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_product",
+          "description": "Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: \"show me\", \"open\", \"view\", \"go to\", \"take me to\", \"navigate to\" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like \"purple\" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "get_ucp_profile",
+          "description": "Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "manage_orders",
+          "description": "Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "proceed_to_checkout",
+          "description": "Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "search_catalog",
+          "description": "Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "show_variant",
+          "description": "Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.",
+          "source": "imperative",
+          "params": [
+            "catalog"
+          ],
+          "annotations": {
+            "untrustedContentHint": true
+          }
+        },
+        {
+          "name": "update_cart",
+          "description": "Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.\n- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).\n- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.\n- A line in the cart that is not listed is removed.\nIt takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.",
+          "source": "imperative",
+          "params": [
+            "id",
+            "cart"
+          ],
+          "annotations": {
+            "untrustedContentHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "forms": 2,
+      "candidateForms": 2,
+      "score": 44,
+      "grade": "D",
+      "findings": [
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1051 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "ask_business"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1240 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "browse_store"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "cancel_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "create_cart"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1031 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "get_product"
+        },
+        {
+          "rule": "readonly-suspicious",
+          "severity": "warning",
+          "message": "readOnlyHint is set, but the name or description suggests the tool changes something.",
+          "tool": "get_ucp_profile"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "proceed_to_checkout"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: catalog.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "search_catalog"
+        },
+        {
+          "rule": "description-long",
+          "severity": "warning",
+          "message": "The description is 1080 characters long. Long descriptions cost every agent context on every request.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "param-undocumented",
+          "severity": "warning",
+          "message": "Parameter without a description: cart.",
+          "fix": "Describe each parameter's meaning and format.",
+          "tool": "update_cart"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "manage_orders"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "2 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        }
+      ]
+    },
+    "amazon.com": {
+      "url": "https://www.amazon.com/",
+      "scannedAt": "2026-12-18T13:15:51.869Z",
+      "status": "none",
+      "title": "Amazon.com. Spend less. Smile more.",
+      "finalUrl": "https://www.amazon.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 2,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "deathwishcoffee.com": {
+      "url": "https://www.deathwishcoffee.com/",
+      "scannedAt": "2026-12-18T13:26:23.608Z",
+      "status": "error",
+      "error": "The page did not answer."
+    },
+    "ebay.com": {
+      "url": "https://www.ebay.com/",
+      "scannedAt": "2026-12-18T13:16:09.224Z",
+      "status": "none",
+      "title": "Error Page | eBay",
+      "finalUrl": "https://www.ebay.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "etsy.com": {
+      "url": "https://www.etsy.com/",
+      "scannedAt": "2026-12-18T13:16:23.478Z",
+      "status": "none",
+      "title": "etsy.com",
+      "finalUrl": "https://www.etsy.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "booking.com": {
+      "url": "https://www.booking.com/",
+      "scannedAt": "2026-12-18T13:16:27.533Z",
+      "status": "none",
+      "title": "Booking.com | Official site | The best hotels, flights, car rentals & accommodations",
+      "finalUrl": "https://www.booking.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "airbnb.com": {
+      "url": "https://www.airbnb.com/",
+      "scannedAt": "2026-12-18T13:16:40.792Z",
+      "status": "none",
+      "title": "Airbnb | Vacation rentals, cabins, beach houses, & more",
+      "finalUrl": "https://www.airbnb.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "github.com": {
+      "url": "https://github.com/",
+      "scannedAt": "2026-12-18T13:16:44.873Z",
+      "status": "none",
+      "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+      "finalUrl": "https://github.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 2,
+      "candidateForms": 2,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "2 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        }
+      ]
+    },
+    "wikipedia.org": {
+      "url": "https://www.wikipedia.org/",
+      "scannedAt": "2026-12-18T13:16:58.152Z",
+      "status": "none",
+      "title": "Wikipedia",
+      "finalUrl": "https://www.wikipedia.org/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        }
+      ]
+    },
+    "puravidabracelets.com": {
+      "url": "https://www.puravidabracelets.com/",
+      "scannedAt": "2026-12-18T13:27:54.106Z",
+      "status": "error",
+      "error": "The page did not answer."
+    },
+    "nytimes.com": {
+      "url": "https://www.nytimes.com/",
+      "scannedAt": "2026-12-18T13:17:02.245Z",
+      "status": "none",
+      "title": "nytimes.com",
+      "finalUrl": "https://www.nytimes.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "target.com": {
+      "url": "https://www.target.com/",
+      "scannedAt": "2026-12-18T13:17:17.528Z",
+      "status": "tools",
+      "title": "Target : Expect More. Pay Less.",
+      "finalUrl": "https://www.target.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "search_products",
+          "description": "Search for products on Target.com. Use this when the user wants to find products by keyword. Navigates to the search results page. Use filter_products after this to narrow results.",
+          "source": "imperative",
+          "params": [
+            "searchTerm"
+          ],
+          "annotations": {}
+        }
+      ],
+      "forms": 3,
+      "candidateForms": 3,
+      "score": 100,
+      "grade": "A",
+      "findings": [
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "search_products"
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "3 forms are not exposed as a tool. Add toolname and tooldescription to let agents use them."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "4 cross-origin iframes without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "ikea.com": {
+      "url": "https://www.ikea.com/",
+      "scannedAt": "2026-12-18T13:17:19.583Z",
+      "status": "none",
+      "title": "Attention Required! | Cloudflare",
+      "finalUrl": "https://www.ikea.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "nike.com": {
+      "url": "https://www.nike.com/",
+      "scannedAt": "2026-12-18T13:17:35.860Z",
+      "status": "none",
+      "title": "Nike. Just Do It. Nike DE",
+      "finalUrl": "https://www.nike.com/de/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "adidas.com": {
+      "url": "https://www.adidas.com/",
+      "scannedAt": "2026-12-18T13:17:36.908Z",
+      "status": "none",
+      "title": "adidas",
+      "finalUrl": "https://www.adidas.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "bestbuy.com": {
+      "url": "https://www.bestbuy.com/",
+      "scannedAt": "2026-12-18T13:28:12.445Z",
+      "status": "error",
+      "error": "The Webfuse session did not start. Browsers that block third-party cookies (Safari, Brave, private windows) stop it; allow them for this site and try again."
+    },
+    "expedia.com": {
+      "url": "https://www.expedia.com/",
+      "scannedAt": "2026-12-18T13:17:54.291Z",
+      "status": "none",
+      "title": "Bot or Not?",
+      "finalUrl": "https://www.expedia.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "shopify.com": {
+      "url": "https://www.shopify.com/",
+      "scannedAt": "2026-12-18T13:18:09.616Z",
+      "status": "none",
+      "title": "Shopify: The All-in-One Commerce Platform for Businesses - Shopify",
+      "finalUrl": "https://www.shopify.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "zillow.com": {
+      "url": "https://www.zillow.com/",
+      "scannedAt": "2026-12-18T13:18:11.627Z",
+      "status": "none",
+      "title": "Access to this page has been denied",
+      "finalUrl": "https://www.zillow.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "stripe.com": {
+      "url": "https://stripe.com/",
+      "scannedAt": "2026-12-18T13:18:27.935Z",
+      "status": "none",
+      "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+      "finalUrl": "https://stripe.com/en-de",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "2 cross-origin iframes without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "notion.com": {
+      "url": "https://www.notion.com/",
+      "scannedAt": "2026-12-18T13:18:28.979Z",
+      "status": "none",
+      "title": "A shared brain for your team and agents | Notion",
+      "finalUrl": "https://www.notion.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        }
+      ]
+    },
+    "walmart.com": {
+      "url": "https://www.walmart.com/",
+      "scannedAt": "2026-12-18T13:28:29.779Z",
+      "status": "none",
+      "title": "Walmart | Save Money. Live better.",
+      "finalUrl": "https://www.walmart.com/",
+      "runtime": "native",
+      "tools": [],
+      "forms": 1,
+      "candidateForms": 1,
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "no-tools",
+          "severity": "error",
+          "message": "The page exposes no WebMCP tools.",
+          "fix": "Annotate a form, or call document.modelContext.registerTool()."
+        },
+        {
+          "rule": "forms-not-exposed",
+          "severity": "info",
+          "message": "1 form is not exposed as a tool. Add toolname and tooldescription to let agents use it."
+        },
+        {
+          "rule": "frame-tools-blocked",
+          "severity": "info",
+          "message": "1 cross-origin iframe without allow=\"tools\". Their tools stay private to the frame."
+        }
+      ]
+    },
+    "vercel.com": {
+      "url": "https://vercel.com/",
+      "scannedAt": "2026-12-18T13:18:45.261Z",
+      "status": "tools",
+      "title": "Agentic Infrastructure - Vercel",
+      "finalUrl": "https://vercel.com/",
+      "runtime": "native",
+      "tools": [
+        {
+          "name": "ask-vercel",
+          "description": "Open Vercel's AI chat and submit a question about Vercel products, documentation, pricing, or platform capabilities.",
+          "source": "imperative",
+          "params": [
+            "query"
+          ],
+          "annotations": {}
+        },
+        {
+          "name": "vercel.open_documentation",
+          "description": "Open the Vercel documentation homepage. Use this when the user wants technical guidance about Vercel products or platform features.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "vercel.open_plugin",
+          "description": "Open the Vercel plugin. Use it to work with Vercel projects, deployments, and platform resources.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "vercel.open_sales_contact_form",
+          "description": "Navigate to the Vercel sales contact form, where the user can share their requirements with the sales team.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        },
+        {
+          "name": "vercel.start_deployment_flow",
+          "description": "Navigate to Vercel's new project flow, where the user can import a repository or start from a template before creating a deployment.",
+          "source": "imperative",
+          "params": [],
+          "annotations": {}
+        }
+      ],
+      "forms": 0,
+      "candidateForms": 0,
+      "score": 96,
+      "grade": "A",
+      "findings": [
+        {
+          "rule": "consequential-hint",
+          "severity": "warning",
+          "message": "The tool looks like it changes something for the user, but has no consequentialHint.",
+          "fix": "Set annotations.consequentialHint: true so agents ask the user before calling it.",
+          "tool": "ask-vercel"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "ask-vercel"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "vercel.open_documentation"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "vercel.open_plugin"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "vercel.open_sales_contact_form"
+        },
+        {
+          "rule": "output-schema-missing",
+          "severity": "info",
+          "message": "No output schema. Adding one lets agents rely on the result's shape.",
+          "tool": "vercel.start_deployment_flow"
+        }
+      ]
+    }
+  }
+}

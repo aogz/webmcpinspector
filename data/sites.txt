@@ -1,0 +1,45 @@
+# Sites the leaderboard scans. One URL per line; run `npm run scan` (or `npm run scan -- <url>`) to refresh.
+
+# Shopify stores
+https://www.reebok.com/
+https://www.allbirds.com/
+https://www.gymshark.com/
+https://www.kyliecosmetics.com/
+https://www.fashionnova.com/
+https://skims.com/
+https://bombas.com/
+https://www.brooklinen.com/
+https://www.glossier.com/
+https://rothys.com/
+https://www.mvmt.com/
+https://ruggable.com/
+https://www.chubbiesshorts.com/
+https://www.outdoorvoices.com/
+https://www.untuckit.com/
+https://www.deathwishcoffee.com/
+https://huel.com/
+https://ridge.com/
+https://www.tentree.com/
+https://www.puravidabracelets.com/
+
+# Large sites
+https://www.amazon.com/
+https://www.ebay.com/
+https://www.etsy.com/
+https://www.booking.com/
+https://www.airbnb.com/
+https://github.com/
+https://www.wikipedia.org/
+https://www.nytimes.com/
+https://www.target.com/
+https://www.walmart.com/
+https://www.ikea.com/
+https://www.nike.com/
+https://www.adidas.com/
+https://www.bestbuy.com/
+https://www.expedia.com/
+https://www.zillow.com/
+https://www.shopify.com/
+https://stripe.com/
+https://www.notion.com/
+https://vercel.com/
