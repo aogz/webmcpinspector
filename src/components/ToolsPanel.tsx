@@ -64,7 +64,7 @@ function ToolCard({ tool }: { tool: InspectedTool }) {
         {open ? <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" /> : <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" />}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-xs font-semibold text-fg break-all">{tool.name}</span>
+            <span className="font-mono text-xs font-medium text-fg break-all">{tool.name}</span>
             <Badge tone={tool.source === "declarative" ? "accent" : tool.source === "injected" ? "info" : "neutral"}>
               {SOURCE_LABEL[tool.source]}
             </Badge>

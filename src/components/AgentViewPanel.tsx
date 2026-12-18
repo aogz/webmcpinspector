@@ -49,7 +49,7 @@ export default function AgentViewPanel({ snapshot, onConnect }: { snapshot: Page
       </div>
       <div className="space-y-3 p-3">
         <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase text-faint">Registered on the page (what browser agents read)</p>
+          <p className="mb-1 text-[10px] font-medium uppercase text-faint">Registered on the page (what browser agents read)</p>
           <CodeBlock value={specView(current.tool)} maxHeight="14rem" />
         </div>
         <div className="flex items-center gap-1 text-[10px] text-faint">
@@ -69,7 +69,7 @@ export default function AgentViewPanel({ snapshot, onConnect }: { snapshot: Page
               ))}
             </ul>
             <div>
-              <p className="mb-1 text-[10px] font-semibold uppercase text-faint">What an MCP client receives in tools/list</p>
+              <p className="mb-1 text-[10px] font-medium uppercase text-faint">What an MCP client receives in tools/list</p>
               <CodeBlock value={current.advertised} maxHeight="14rem" />
             </div>
           </>

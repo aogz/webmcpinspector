@@ -86,7 +86,7 @@ export default function UrlBar({ inputRef }: { inputRef: RefObject<HTMLInputElem
         <button
           onClick={go}
           disabled={connecting}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-fg hover:brightness-110 disabled:opacity-50 cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-xs font-medium text-ink-fg hover:bg-ink-hover disabled:opacity-50 cursor-pointer"
         >
           <Play className="h-3.5 w-3.5" />
           {connecting ? "Starting…" : live ? "Open" : "Inspect"}

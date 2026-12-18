@@ -105,7 +105,7 @@ function InjectedRow({ tool, onEdit }: { tool: SavedInjected; onEdit: () => void
   return (
     <div className="border-b border-line px-3 py-2 space-y-1">
       <div className="flex items-center gap-2">
-        <span className="font-mono text-xs font-semibold text-fg flex-1 truncate">{tool.name}</span>
+        <span className="font-mono text-xs font-medium text-fg flex-1 truncate">{tool.name}</span>
         {tool.enabled ? <Badge tone="ok">on</Badge> : <Badge>off</Badge>}
         <Button variant="ghost" title={tool.enabled ? "Unregister" : "Register"} onClick={() => store.saveInjectedTool(tool, !tool.enabled)}>
           <Power className="h-3.5 w-3.5" />

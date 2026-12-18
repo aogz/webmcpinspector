@@ -117,12 +117,12 @@ function CallItem({ call, previous }: { call: CallRecord; previous?: CallRecord 
       {open && (
         <div className="mt-1.5 grid gap-2 md:grid-cols-2">
           <div>
-            <p className="mb-1 text-[10px] font-semibold uppercase text-faint">Request</p>
+            <p className="mb-1 text-[10px] font-medium uppercase text-faint">Request</p>
             <CodeBlock value={call.args} maxHeight="12rem" />
           </div>
           <div>
             <div className="mb-1 flex items-center gap-2">
-              <p className="text-[10px] font-semibold uppercase text-faint">Response</p>
+              <p className="text-[10px] font-medium uppercase text-faint">Response</p>
               {previous && !call.pending && (
                 <button className="text-[10px] text-accent-text cursor-pointer" onClick={() => setShowDiff(!showDiff)}>
                   {showDiff ? "Hide diff" : "Diff with previous call"}

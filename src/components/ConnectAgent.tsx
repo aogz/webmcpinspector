@@ -86,9 +86,9 @@ export default function ConnectAgent({ open, onOpenChange }: { open: boolean; on
     <button
       onClick={() => onOpenChange(true)}
       aria-expanded={false}
-      className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-fg shadow-lg hover:brightness-110 cursor-pointer"
+      className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-medium text-ink-fg shadow-lg hover:bg-ink-hover cursor-pointer"
     >
-      <span className={cx("h-2 w-2 rounded-full", lastSent ? "bg-ok-soft" : "bg-accent-fg/70")} />
+      <span className={cx("h-2 w-2 rounded-full", lastSent ? "bg-ok-soft" : "bg-ink-fg/60")} />
       <Plug className="h-3.5 w-3.5" />
       {lastSent ? "Prompt sent to agent" : "Connect your agent"}
       <ChevronUp className="h-3.5 w-3.5" />
@@ -104,7 +104,7 @@ export default function ConnectAgent({ open, onOpenChange }: { open: boolean; on
         className="absolute bottom-4 right-4 left-4 md:left-auto z-30 md:w-[440px] max-h-[calc(100%-2rem)] overflow-auto rounded-xl border border-line bg-panel p-4 shadow-2xl space-y-3"
       >
         <div className="flex items-center gap-2">
-          <h2 id="connect-agent-title" className="flex-1 text-sm font-semibold text-fg">Connect your agent</h2>
+          <h2 id="connect-agent-title" className="flex-1 text-sm font-medium text-fg">Connect your agent</h2>
           <button onClick={() => onOpenChange(false)} title="Minimize (Esc)" className="rounded p-1 text-muted hover:text-fg hover:bg-panel-2 cursor-pointer">
             <ChevronDown className="h-4 w-4" />
           </button>

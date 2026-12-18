@@ -4,6 +4,15 @@ import { copyText, cx } from "./uiUtils";
 
 type Tone = "neutral" | "accent" | "ok" | "warn" | "err" | "info";
 
+const BADGE_TONES: Record<Tone, string> = {
+  neutral: "border-line-strong text-muted",
+  accent: "border-accent/35 text-accent-text",
+  ok: "border-ok/35 text-ok",
+  warn: "border-warn/35 text-warn",
+  err: "border-err/35 text-err",
+  info: "border-info/35 text-info",
+};
+
 const TONES: Record<Tone, string> = {
   neutral: "bg-panel-2 text-muted",
   accent: "bg-accent-soft text-accent-text",
@@ -15,7 +24,7 @@ const TONES: Record<Tone, string> = {
 
 export function Badge({ tone = "neutral", children, title }: { tone?: Tone; children: ReactNode; title?: string }) {
   return (
-    <span title={title} className={cx("inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold leading-none", TONES[tone])}>
+    <span title={title} className={cx("inline-flex items-center gap-1 rounded-full border px-1.5 py-[3px] font-mono text-[10px] leading-none", BADGE_TONES[tone])}>
       {children}
     </span>
   );
@@ -39,8 +48,8 @@ export function Button({
   className?: string;
 }) {
   const styles = {
-    primary: "bg-accent text-accent-fg hover:brightness-110",
-    secondary: "bg-panel-2 text-fg hover:bg-line",
+    primary: "bg-ink text-ink-fg hover:bg-ink-hover",
+    secondary: "border-line-strong text-fg hover:border-faint",
     ghost: "text-muted hover:text-fg hover:bg-panel-2",
     danger: "text-err hover:bg-err-soft",
   };
@@ -51,7 +60,7 @@ export function Button({
       disabled={disabled}
       title={title}
       className={cx(
-        "inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+        "inline-flex items-center justify-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
         styles[variant],
         className,
       )}
@@ -85,7 +94,7 @@ export function CodeBlock({ value, maxHeight = "16rem", copy = true }: { value: 
   return (
     <div className="relative group">
       <pre
-        className="overflow-auto rounded-md bg-code border border-line p-2 text-[11px] leading-relaxed font-mono text-fg whitespace-pre-wrap break-words"
+        className="overflow-auto rounded-lg bg-code border border-line p-2.5 text-[11px] leading-relaxed font-mono text-fg whitespace-pre-wrap break-words"
         style={{ maxHeight }}
       >
         {text}
@@ -119,13 +128,13 @@ export function Tabs<T extends string>({
           aria-selected={tab.id === value}
           onClick={() => onChange(tab.id)}
           className={cx(
-            "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border-b-2 cursor-pointer transition-colors",
-            tab.id === value ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg",
+            "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 text-xs border-b cursor-pointer transition-colors",
+            tab.id === value ? "border-ink text-fg font-medium" : "border-transparent text-muted hover:text-fg",
           )}
         >
           {tab.label}
           {tab.count !== undefined && tab.count > 0 && (
-            <span className="rounded-full bg-panel-2 px-1.5 text-[10px] text-muted">{tab.count}</span>
+            <span className="font-mono text-[10px] text-faint">{tab.count}</span>
           )}
         </button>
       ))}
@@ -135,7 +144,7 @@ export function Tabs<T extends string>({
 
 export function Notice({ tone = "info", children, icon }: { tone?: Tone; children: ReactNode; icon?: ReactNode }) {
   return (
-    <div className={cx("flex items-start gap-2 rounded-md px-3 py-2 text-xs leading-relaxed", TONES[tone])}>
+    <div className={cx("flex items-start gap-2 rounded-lg px-3 py-2 text-xs leading-relaxed", TONES[tone])}>
       {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
       <div className="min-w-0">{children}</div>
     </div>
@@ -145,7 +154,7 @@ export function Notice({ tone = "info", children, icon }: { tone?: Tone; childre
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-1.5">
-      <h3 className="text-[11px] font-semibold uppercase tracking-wide text-faint">{children}</h3>
+      <h3 className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-faint">{children}</h3>
       {right}
     </div>
   );

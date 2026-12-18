@@ -45,12 +45,12 @@ function SessionOverlay() {
           <p className="text-sm text-muted">Starting a Webfuse session…</p>
         ) : status === "error" ? (
           <>
-            <h2 className="text-base font-semibold text-fg">The session didn't start</h2>
+            <h2 className="text-base font-medium text-fg">The session didn't start</h2>
             <p className="text-sm text-muted">{error}</p>
           </>
         ) : (
           <>
-            <h2 className="text-base font-semibold text-fg">{status === "ended" ? "Session ended" : "Inspect WebMCP tools on any page"}</h2>
+            <h2 className="text-base font-medium text-fg">{status === "ended" ? "Session ended" : "Inspect WebMCP tools on any page"}</h2>
             <p className="text-sm text-muted">
               Enter a URL. The page opens in a live Webfuse session with WebMCP available in any browser, and its tools show up on the
               left.
@@ -154,7 +154,14 @@ export default function App() {
       {sidebarOpen ? (
         <aside className="flex h-[48vh] w-full flex-col overflow-hidden border-b border-line bg-panel md:h-auto md:w-[400px] md:min-w-[400px] md:border-b-0 md:border-r">
           <header className="flex items-center gap-1 border-b border-line px-3 py-2">
-            <h1 className="flex-1 text-sm font-semibold">WebMCP Inspector</h1>
+            <h1 className="flex flex-1 items-center gap-2 text-sm font-medium tracking-[-0.01em]">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className="h-5 w-5 shrink-0">
+                <rect width="32" height="32" rx="8" fill="#2563eb" />
+                <path d="M8 11.5 16 7l8 4.5v9L16 25l-8-4.5z" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+                <circle cx="16" cy="16" r="2.6" fill="#fff" />
+              </svg>
+              WebMCP Inspector
+            </h1>
             <button onClick={() => setPaletteOpen(true)} title="Commands (Ctrl+K)" className="rounded p-1.5 text-muted hover:bg-panel-2 hover:text-fg cursor-pointer">
               <Search className="h-4 w-4" />
             </button>
@@ -192,7 +199,7 @@ export default function App() {
                   <span className="inline-flex items-center gap-1">
                     Score
                     {snapshot && (
-                      <span className={cx("rounded px-1 text-[10px] font-bold", report.score >= 75 ? "bg-ok-soft text-ok" : report.score >= 40 ? "bg-warn-soft text-warn" : "bg-err-soft text-err")}>
+                      <span className={cx("rounded px-1 text-[10px] font-medium", report.score >= 75 ? "bg-ok-soft text-ok" : report.score >= 40 ? "bg-warn-soft text-warn" : "bg-err-soft text-err")}>
                         {report.grade}
                       </span>
                     )}

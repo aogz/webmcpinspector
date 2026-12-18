@@ -47,7 +47,7 @@ function FindingRow({ finding }: { finding: Finding }) {
     <li className="flex gap-2 px-3 py-1.5 border-b border-line">
       <span className="mt-0.5 shrink-0">{ICONS[finding.severity]}</span>
       <div className="min-w-0 text-xs">
-        {finding.tool && <span className="mr-1 font-mono font-semibold text-fg">{finding.tool}</span>}
+        {finding.tool && <span className="mr-1 font-mono font-medium text-fg">{finding.tool}</span>}
         <span className="text-muted">{finding.message}</span>
         {finding.fix && <p className="mt-0.5 text-[11px] text-faint">{finding.fix}</p>}
         <p className="mt-0.5 text-[10px] text-faint font-mono">{finding.rule}</p>
@@ -69,7 +69,7 @@ export default function ScorePanel({ snapshot }: { snapshot: PageSnapshot | null
     <div>
       <div className="flex items-center gap-3 px-3 py-3 border-b border-line">
         <div className={cx("flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full border-2", GRADE_TONE[report.grade])}>
-          <span className="text-xl font-bold leading-none">{report.grade}</span>
+          <span className="text-xl font-medium leading-none">{report.grade}</span>
           <span className="text-[10px]">{report.score}</span>
         </div>
         <div className="min-w-0 text-xs text-muted space-y-0.5">
