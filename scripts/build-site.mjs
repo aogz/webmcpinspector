@@ -1,4 +1,4 @@
-// Builds the static leaderboard (/sites/), news (/news/), news feed and sitemap into dist-site/.
+// Builds the static leaderboard (/sites/), news (/news/), news feed, guides (/<slug>/) and sitemap into dist-site/.
 // Header, footer and styles come from public/landing.html so every page matches the landing page.
 import fs from "node:fs";
 import path from "node:path";
@@ -90,6 +90,15 @@ const CSS = `
   .prose ul { padding-left: 20px; margin: 0 0 18px; }
   .prose li { margin: 6px 0; }
   .prose li::marker { color: var(--faint); }
+  .guide h3 + p { font-family: inherit; font-size: inherit; color: inherit; margin-bottom: 18px; }
+  .guide ol { padding-left: 22px; margin: 0 0 18px; }
+  .guide ol li { margin: 8px 0; }
+  .guide .code { margin: 8px 0 24px; font-size: 13px; line-height: 1.7; }
+  .guide .table-wrap { margin: 8px 0 24px; }
+  .guide th, .guide td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 300; }
+  .guide th { font-weight: 500; color: var(--heading); }
+  .guide tr:last-child td { border-bottom: 0; }
+  .guide strong { color: var(--heading); font-weight: 500; }
   .subscribe { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 `;
 
@@ -324,7 +333,7 @@ write(
       <h1>WebMCP news</h1>
       <p class="lead">${newsIntro}</p>
       ${issues.length ? `<ul class="issues">${listItems}</ul>` : '<p class="note">The first issue is on its way.</p>'}
-      <p class="subscribe">Follow along with the <a href="/news/feed.xml">RSS feed</a>.</p>`,
+      <p class="subscribe">Follow along with the <a href="/news/feed.xml">RSS feed</a>. New to WebMCP? Start with <a href="/what-is-webmcp/">What is WebMCP</a>.</p>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Blog",
@@ -394,6 +403,47 @@ ${issues
 </rss>
 `,
 );
+
+// Guides: evergreen explainers from content/guides/<slug>.md, served at /<slug>/.
+const GUIDES_DIR = "content/guides";
+const guideRenderer = new marked.Renderer();
+guideRenderer.link = renderer.link;
+guideRenderer.html = renderer.html;
+guideRenderer.code = ({ text }) => `<pre class="code"><code>${esc(text)}</code></pre>`;
+guideRenderer.table = (token) => `<div class="table-wrap">${marked.Renderer.prototype.table.call(guideRenderer, token)}</div>`;
+const guides = (fs.existsSync(GUIDES_DIR) ? fs.readdirSync(GUIDES_DIR) : [])
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => ({ slug: f.slice(0, -3), ...frontmatter(fs.readFileSync(path.join(GUIDES_DIR, f), "utf8")) }));
+for (const g of guides) {
+  const html = marked.parse(g.body, { renderer: guideRenderer });
+  write(
+    `${g.slug}/index.html`,
+    layout({
+      title: g.meta.title,
+      description: g.meta.summary,
+      canonical: `/${g.slug}/`,
+      type: "article",
+      body: `
+        <p class="crumbs">Guide · Updated <time datetime="${g.meta.updated}">${human(g.meta.updated)}</time></p>
+        <h1>${esc(g.meta.title)}</h1>
+        <p class="lead">${esc(g.meta.summary)}</p>
+        <article class="prose guide">${html}</article>
+        <div style="margin-top:48px">${tryForm("Inspect your site")}</div>`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        headline: g.meta.title,
+        description: g.meta.summary,
+        dateModified: g.meta.updated,
+        url: `${ORIGIN}/${g.slug}/`,
+        image: `${ORIGIN}/inspect/og.png`,
+        author: { "@type": "Organization", name: "WebMCP Inspector", url: ORIGIN },
+        publisher: { "@type": "Organization", name: "WebMCP Inspector", url: ORIGIN },
+      },
+    }),
+  );
+  pages.push({ loc: `/${g.slug}/`, lastmod: g.meta.updated });
+}
 
 const all = [{ loc: "/", lastmod: day(fs.statSync("public/landing.html").mtime) }, { loc: "/inspect/" }, ...pages];
 write(
