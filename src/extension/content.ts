@@ -38,7 +38,7 @@ interface ToolDescriptor extends RegisteredLike {
 interface ModelContextLike extends Partial<EventTarget> {
   registerTool?: (tool: ToolDescriptor, options?: { signal?: AbortSignal; exposedTo?: string[] }) => unknown;
   getTools?: (options?: unknown) => Promise<RegisteredLike[]>;
-  executeTool?: (tool: unknown, input: string, options?: { signal?: AbortSignal }) => Promise<unknown>;
+  executeTool?: (tool: unknown, input: Record<string, unknown> | string, options?: { signal?: AbortSignal }) => Promise<unknown>;
 }
 
 interface TestingLike extends Partial<EventTarget> {
@@ -400,14 +400,27 @@ function abortable<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
   });
 }
 
+// The spec now takes the input as an object (Chrome 159 rejects a string with a TypeError), while Chrome up to at
+// least 151 still takes a JSON string and rejects an object with "Failed to parse input arguments". Both reject the
+// wrong form before the tool runs, so retrying with the other form never runs a tool twice.
+async function executeNative(mc: ModelContextLike, tool: unknown, args: Record<string, unknown>, signal: AbortSignal) {
+  try {
+    return await mc.executeTool!(tool, args, { signal });
+  } catch (err) {
+    const wrongType =
+      (err instanceof TypeError && /not of type 'object'/.test(err.message)) ||
+      (err instanceof DOMException && err.name === "UnknownError" && /parse input arguments/i.test(err.message));
+    if (!wrongType || signal.aborted) throw err;
+    return mc.executeTool!(tool, JSON.stringify(args), { signal });
+  }
+}
+
 async function runTool(name: string, args: Record<string, unknown>, signal: AbortSignal) {
   const mc = docMc();
   if (typeof mc?.executeTool === "function" && typeof mc.getTools === "function") {
     const tool = (await mc.getTools()).find((t) => t.name === name);
     if (tool) {
-      // The spec takes the input as a JSON string; Chrome rejects an object.
-      const input = JSON.stringify(args);
-      return { value: await abortable(mc.executeTool(tool, input, { signal }), signal), via: "document.modelContext.executeTool()" };
+      return { value: await abortable(executeNative(mc, tool, args, signal), signal), via: "document.modelContext.executeTool()" };
     }
   }
   const t = testing();

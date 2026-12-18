@@ -27,10 +27,20 @@ class FakeModelContext extends EventTarget {
       annotations,
     }));
   }
-  // Like Chrome: the input must be a JSON string, and an object is rejected.
+  // "object" is the current spec and Chrome 159; "string" is Chrome 151 and earlier. Each rejects the other form,
+  // with the browser's own error, before the tool runs.
+  inputMode: "object" | "string" = "object";
+  received: unknown[] = [];
   async executeTool(tool: { name: string }, input: unknown) {
-    if (typeof input !== "string") throw new DOMException("Failed to parse input arguments", "UnknownError");
-    return JSON.stringify(await this.tools.get(tool.name)!.execute(JSON.parse(input)));
+    this.received.push(input);
+    if (this.inputMode === "object" && (typeof input !== "object" || input === null)) {
+      throw new TypeError("Failed to execute 'executeTool' on 'ModelContext': parameter 2 is not of type 'object'.");
+    }
+    if (this.inputMode === "string" && typeof input !== "string") {
+      throw new DOMException("Failed to parse input arguments", "UnknownError");
+    }
+    const args = typeof input === "string" ? JSON.parse(input) : input;
+    return JSON.stringify(await this.tools.get(tool.name)!.execute(args));
   }
 }
 
@@ -93,6 +103,26 @@ describe("content script", () => {
     await tick(20);
     const outcome = (last("webmcp:execute-result")!.outcome) as Record<string, unknown>;
     expect(outcome).toMatchObject({ requestId: "r1", ok: true, result: { items: 2 }, via: "document.modelContext.executeTool()" });
+  });
+
+  it.each([
+    ["an object, as Chrome 159 and the spec expect", "object", [{ text: "hello" }]],
+    ["a JSON string after an object is refused, as Chrome 151 expects", "string", [{ text: "hello" }, '{"text":"hello"}']],
+  ] as const)("passes the arguments to executeTool() as %s, and runs the tool once", async (_, mode, received) => {
+    const mc = (document as unknown as { modelContext: FakeModelContext }).modelContext;
+    const calls: unknown[] = [];
+    mc.inputMode = mode;
+    mc.received = [];
+    await mc.registerTool({ name: "echoText", description: "Return the text", execute: (input) => (calls.push(input), input) });
+    onMessage({
+      data: { message: { type: "webmcp:execute", v: 2, requestId: `echo-${mode}`, toolName: "echoText", args: { text: "hello" }, timeoutMs: 1000 } },
+    });
+    await tick(20);
+    expect(last("webmcp:execute-result")!.outcome).toMatchObject({ requestId: `echo-${mode}`, ok: true, result: { text: "hello" } });
+    expect(mc.received).toEqual(received);
+    expect(calls).toEqual([{ text: "hello" }]);
+    mc.tools.delete("echoText");
+    mc.inputMode = "object";
   });
 
   it("notices a tool removed by its AbortSignal", async () => {
