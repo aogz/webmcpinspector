@@ -176,7 +176,7 @@ if (scanned) {
   const body = `
     <p class="kicker">Leaderboard</p>
     <h1>Which websites are agent&#8209;ready?</h1>
-    <p class="lead">We opened ${scanned} websites in WebMCP Inspector and graded the tools they give AI agents: well-known sites, and sites the <a href="https://webmcp.com/" target="_blank" rel="noopener noreferrer">webmcp.com directory</a> lists as using WebMCP, so the share with tools says nothing about the web as a whole. ${withTools.length} of them register tools${top ? `; the best score is ${esc(host(top.url))} with ${top.grade} (${top.score})` : ""}.${sharedNote}</p>
+    <p class="lead">We opened ${scanned} websites in WebMCP Inspector and graded the tools they give AI agents. The sites were picked, not sampled at random, so the share with tools says nothing about the web as a whole. ${withTools.length} of them register tools${top ? `; the best score is ${esc(host(top.url))} with ${top.grade} (${top.score})` : ""}.${sharedNote}</p>
     <div class="stats">
       <div><b>${scanned}</b><span>sites scanned</span></div>
       <div><b>${withTools.length}</b><span>register WebMCP tools</span></div>
