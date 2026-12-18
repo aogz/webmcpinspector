@@ -1,6 +1,6 @@
 // Collects WebMCP news into this week's draft issue for a human to curate. Run daily.
 // Usage: node scripts/collect-news.mjs [--days N] | --issue-date
-// Adds new items to content/news/<next Thursday>.md (draft: true), keeping whatever was already edited there. Add a
+// Adds new items to content/news/<next Friday>.md (draft: true), keeping whatever was already edited there. Add a
 // sentence or two on each item worth keeping, delete the rest, then remove the draft line to publish it.
 // Every link the draft has ever offered is kept in a comment at its end, so a deleted item does not come back.
 import fs from "node:fs";
@@ -72,10 +72,10 @@ const SEEN = /\n?<!-- seen:([\s\S]*?)-->\n?/;
 const isDraft = (text) => /^draft: true$/m.test(text);
 const ymd = (d) => new Date(d).toISOString().slice(0, 10);
 
-// Issues come out on Thursdays; a Thursday whose issue is already published hands over to the next one.
+// Issues come out on Fridays; a Friday whose issue is already published hands over to the next one.
 function issueFile() {
   const d = new Date();
-  d.setUTCDate(d.getUTCDate() + ((4 - d.getUTCDay() + 7) % 7));
+  d.setUTCDate(d.getUTCDate() + ((5 - d.getUTCDay() + 7) % 7));
   for (;;) {
     const file = `${DIR}/${ymd(d)}.md`;
     if (!fs.existsSync(file) || isDraft(fs.readFileSync(file, "utf8"))) return { file, date: ymd(d) };
