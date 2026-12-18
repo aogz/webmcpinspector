@@ -2,305 +2,742 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebMCP Inspector – Make your website agent-ready</title>
+    <meta name="description" content="Make your website agent-ready with WebMCP. See the tools your site gives AI agents, run and score them, and test them with Claude, Codex or Cursor. Free." />
+    <link rel="canonical" href="https://webmcpinspector.com/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b12" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/inspect/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WebMCP Inspector" />
+    <meta property="og:url" content="https://webmcpinspector.com/" />
+    <meta property="og:title" content="WebMCP Inspector – Make your website agent-ready" />
+    <meta property="og:description" content="See the tools your site gives AI agents, run them, score them and test them with real agents. Free, open source, nothing to install." />
+    <meta property="og:image" content="https://webmcpinspector.com/inspect/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WebMCP Inspector: make your website agent-ready" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WebMCP Inspector – Make your website agent-ready" />
+    <meta name="twitter:description" content="See the tools your site gives AI agents, run them, score them and test them with real agents." />
+    <meta name="twitter:image" content="https://webmcpinspector.com/inspect/og.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Inspect, test and improve the WebMCP tools of any web page: run them, grade how ready the page is for agents, see what agents receive over MCP, and hand the live page to Claude, Codex, Cursor or Zed." />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
-    <link rel="canonical" href="https://webmcpinspector.com/" />
-    <title>WebMCP Inspector – Inspect, test and improve WebMCP tools on any page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script defer data-domain="webmcpinspector.com" src="https://analytics.aogz.me/js/script.hash.outbound-links.pageview-props.tagged-events.js"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "WebMCP Inspector",
+            "url": "https://webmcpinspector.com/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern web browser",
+            "description": "A browser-based tool to inspect, test, score and improve the WebMCP tools a website gives AI agents.",
+            "image": "https://webmcpinspector.com/inspect/og.png",
+            "screenshot": "https://webmcpinspector.com/inspect/webmcpinspector.png",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "codeRepository": "https://github.com/aogz/webmcpinspector"
+          },
+          {
+            "@type": "VideoObject",
+            "name": "WebMCP Inspector demo",
+            "description": "Opening a page in WebMCP Inspector, running a tool, and a tour of the Score, Agent view, Build, Prompt and Connect your agent panels.",
+            "thumbnailUrl": "https://webmcpinspector.com/inspect/webmcpinspector.png",
+            "contentUrl": "https://webmcpinspector.com/inspect/demo.mp4",
+            "uploadDate": "2026-11-27",
+            "duration": "PT1M17S"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is WebMCP?",
+                "acceptedAnswer": { "@type": "Answer", "text": "WebMCP is a proposed web standard, developed in the W3C Web Machine Learning Community Group, that lets a web page give AI agents a set of tools, such as searching flights or adding an item to a cart, instead of making them work through the page's buttons and forms." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to install anything?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. WebMCP Inspector runs in the browser. You paste a URL and the page opens in a live Webfuse session next to the inspector. There is no browser extension to install and nothing to change on the site." }
+              },
+              {
+                "@type": "Question",
+                "name": "Which browsers does it work in?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Any modern browser. Where the browser has its own WebMCP, as Chrome does, the page uses it. Everywhere else the page gets a WebMCP polyfill inside the session." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it change my website?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Tools you build or forms you change in the inspector live only in your inspection session and your browser. You can export them as markup, a registerTool() snippet or a Webfuse extension when you want to ship them." }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my API keys?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The prompt debugger uses your own key for Claude, OpenAI or Gemini. It stays in your browser and is sent only to that provider. Gemini Nano runs on your device and needs no key." }
+              },
+              {
+                "@type": "Question",
+                "name": "Is it free?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. WebMCP Inspector is free to use and open source under the MIT license." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <style>
       :root {
         color-scheme: light;
-        --bg: #f6f7f9;
+        --bg: #ffffff;
+        --bg-soft: #f6f7fa;
         --panel: #ffffff;
-        --line: #e2e4ea;
-        --fg: #16161d;
+        --line: #e4e6ee;
+        --line-strong: #d3d6e2;
+        --fg: #1b1b24;
         --heading: #0b0b12;
-        --muted: #555566;
-        --faint: #868696;
+        --muted: #565668;
+        --faint: #7d7d8f;
         --accent: #2563eb;
+        --accent-hover: #1d4ed8;
         --accent-text: #1d4ed8;
-        --accent-soft: #e3ecff;
-        --code: #eef0f5;
-        --blue-bg: #e3ecff; --blue-fg: #1d4ed8;
-        --purple-bg: #efe7ff; --purple-fg: #6d28d9;
-        --green-bg: #dcfce7; --green-fg: #15803d;
+        --accent-soft: #eaf0ff;
+        --code-bg: #0f1220;
+        --code-fg: #e6e8f2;
+        --ok: #15803d; --ok-soft: #dcfce7;
+        --warn: #a16207; --warn-soft: #fef3c7;
+        --err: #b91c1c; --err-soft: #fee2e2;
+        --shadow: 0 1px 2px rgba(16, 18, 32, .05), 0 12px 40px -12px rgba(16, 18, 32, .18);
+        --glow: radial-gradient(60% 60% at 50% 0%, rgba(37, 99, 235, .12), transparent 70%);
       }
       @media (prefers-color-scheme: dark) {
         :root {
           color-scheme: dark;
-          --bg: #0a0a0f;
-          --panel: #12121a;
-          --line: #1e1e2e;
-          --fg: #e2e2e8;
+          --bg: #0b0b12;
+          --bg-soft: #10111a;
+          --panel: #13141e;
+          --line: #22232f;
+          --line-strong: #2e3040;
+          --fg: #e3e3ea;
           --heading: #ffffff;
-          --muted: #9a9ab0;
-          --faint: #6b6b80;
-          --accent: #2563eb;
-          --accent-text: #60a5fa;
-          --accent-soft: #172a4a;
-          --code: #1e1e2e;
-          --blue-bg: #1e3a5f; --blue-fg: #60a5fa;
-          --purple-bg: #3b1f5e; --purple-fg: #a78bfa;
-          --green-bg: #1a3a2a; --green-fg: #4ade80;
+          --muted: #a2a2b5;
+          --faint: #77778a;
+          --accent: #3b82f6;
+          --accent-hover: #2563eb;
+          --accent-text: #7aa7ff;
+          --accent-soft: #16223d;
+          --code-bg: #07080e;
+          --code-fg: #e6e8f2;
+          --ok: #4ade80; --ok-soft: #12301f;
+          --warn: #fbbf24; --warn-soft: #33270b;
+          --err: #f87171; --err-soft: #3a1414;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 50px -12px rgba(0, 0, 0, .7);
+          --glow: radial-gradient(60% 60% at 50% 0%, rgba(59, 130, 246, .18), transparent 70%);
         }
       }
+
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
-        font-family: 'Manrope', system-ui, sans-serif;
+        font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
         background: var(--bg);
         color: var(--fg);
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
+      img, video, svg { display: block; max-width: 100%; }
       a { color: var(--accent-text); text-decoration: none; }
       a:hover { text-decoration: underline; }
-      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      code { font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace; font-size: 0.88em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: .86em; }
+      p code, li code, dd code { background: var(--accent-soft); color: var(--accent-text); padding: 1px 6px; border-radius: 5px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-      .container { max-width: 880px; width: 100%; padding: 72px 16px 56px; }
-      @media (min-width: 640px) { .container { padding: 80px 24px 60px; } }
+      .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+      @media (min-width: 640px) { .wrap { padding: 0 24px; } }
 
-      .logo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; gap: 20px; }
-      .logo-left { display: inline-flex; align-items: center; gap: 12px; }
-      .logo-left svg { width: 40px; height: 40px; }
-      .logo-left span { font-size: 24px; font-weight: 700; color: var(--heading); }
-      .github-star-widget { flex-shrink: 0; display: inline-flex; align-items: center; }
-      .github-star-widget iframe { border: 0; width: 160px; height: 20px; }
+      /* Header */
+      .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
+      .site-header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--heading); font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
+      .brand:hover { text-decoration: none; }
+      .brand-mark { width: 30px; height: 30px; }
+      .nav { display: flex; gap: 22px; margin-left: 12px; }
+      .nav a { color: var(--muted); font-size: 14px; font-weight: 600; }
+      .nav a:hover { color: var(--heading); text-decoration: none; }
+      .header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+      .gh-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600; padding: 7px 10px; border-radius: 8px; }
+      .gh-link:hover { color: var(--heading); background: var(--bg-soft); text-decoration: none; }
+      .gh-link svg { width: 18px; height: 18px; }
+      @media (max-width: 820px) { .nav { display: none; } }
+      .brand { white-space: nowrap; }
+      @media (max-width: 480px) { .gh-link span { display: none; } .brand { font-size: 15px; } .site-header .wrap { gap: 12px; } .header-actions { gap: 4px; } }
 
-      h1 { font-size: 42px; font-weight: 700; color: var(--heading); line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
-      h1 .accent { color: var(--accent-text); }
-      h2 { font-size: 22px; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
-      .subtitle { font-size: 18px; color: var(--muted); line-height: 1.6; margin-bottom: 32px; max-width: 720px; }
+      /* Buttons */
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 15px; line-height: 1; padding: 13px 20px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s, transform .15s; }
+      .btn:hover { text-decoration: none; }
+      .btn:active { transform: translateY(1px); }
+      .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-ghost { background: var(--panel); color: var(--heading); border-color: var(--line-strong); }
+      .btn-ghost:hover { border-color: var(--faint); }
+      .btn-sm { font-size: 14px; padding: 9px 14px; border-radius: 9px; }
 
-      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 64px; }
-      .cta {
-        display: inline-flex; align-items: center; gap: 8px;
-        font-size: 16px; font-weight: 600; padding: 12px 24px; border-radius: 8px;
-        transition: background 0.15s, border-color 0.15s;
-      }
-      .cta { background: var(--accent); color: #fff; }
-      .cta:hover { background: #1d4ed8; text-decoration: none; }
-      .cta svg { width: 18px; height: 18px; }
+      /* Hero */
+      .hero { position: relative; padding: 72px 0 0; text-align: center; overflow: hidden; }
+      .hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 620px; background: var(--glow); pointer-events: none; }
+      .hero .wrap { position: relative; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--accent-text); background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px; }
+      .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+      h1 { font-size: clamp(38px, 6.4vw, 68px); line-height: 1.04; font-weight: 800; letter-spacing: -.035em; color: var(--heading); max-width: 900px; margin: 0 auto 22px; }
+      h1 .accent { background: linear-gradient(90deg, var(--accent), #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto 34px; }
 
-      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 64px; counter-reset: step; }
-      .step { border-top: 2px solid var(--accent); padding-top: 14px; }
-      .step::before { counter-increment: step; content: counter(step); font-size: 12px; font-weight: 700; color: var(--accent-text); }
-      .step h3 { font-size: 15px; font-weight: 600; color: var(--heading); margin: 4px 0 6px; }
-      .step p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+      .try { display: flex; gap: 8px; max-width: 620px; margin: 0 auto; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow); }
+      .try:focus-within { border-color: var(--accent); }
+      .try label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding-left: 12px; }
+      .try label svg { width: 18px; height: 18px; color: var(--faint); flex-shrink: 0; }
+      .try input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--heading); outline: none; }
+      .try input::placeholder { color: var(--faint); }
+      @media (max-width: 540px) { .try { flex-direction: column; } .try label { padding: 10px 8px 6px; } .try .btn { width: 100%; } }
+      .try-hint { margin-top: 14px; font-size: 14px; color: var(--faint); }
+      .try-hint button { font: inherit; font-weight: 600; color: var(--accent-text); background: none; border: 0; cursor: pointer; padding: 0; }
+      .try-hint button:hover { text-decoration: underline; }
+      .proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 22px; font-size: 14px; color: var(--muted); font-weight: 600; }
+      .proof span { display: inline-flex; align-items: center; gap: 7px; }
+      .proof svg { width: 16px; height: 16px; color: var(--ok); }
 
-      .section { margin-bottom: 56px; }
-      .section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); margin-bottom: 6px; }
-      .section-lead { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+      .shot { position: relative; margin: 56px auto 0; max-width: 1040px; border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+      .shot-bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+      .shot-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+      .shot-bar span { margin: 0 auto; font-size: 12px; color: var(--faint); font-weight: 600; transform: translateX(-24px); }
+      .shot video { width: 100%; aspect-ratio: 16 / 9; background: var(--bg-soft); }
+      .play { position: absolute; inset: 38px 0 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; cursor: pointer; }
+      .play span { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; border-radius: 999px; background: rgba(11, 11, 18, .86); color: #fff; font: inherit; font-weight: 700; font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: transform .15s; }
+      .play:hover span { transform: scale(1.04); }
+      .play svg { width: 26px; height: 26px; }
+      .shot.playing .play { display: none; }
 
-      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .features.two-col { grid-template-columns: 1fr 1fr; }
-      .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-      .feature h3 { font-size: 15px; font-weight: 600; color: var(--heading); margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-      .feature p { font-size: 14px; color: var(--muted); line-height: 1.55; }
-      .feature ul { margin: 8px 0 0 18px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-      .badge { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 4px; line-height: 1.4; }
-      .badge-blue { background: var(--blue-bg); color: var(--blue-fg); }
-      .badge-purple { background: var(--purple-bg); color: var(--purple-fg); }
-      .badge-green { background: var(--green-bg); color: var(--green-fg); }
+      /* Sections */
+      section { padding: 104px 0; }
+      .band { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-text); margin-bottom: 12px; }
+      h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--heading); margin-bottom: 16px; }
+      .section-lead { font-size: 18px; color: var(--muted); max-width: 680px; }
+      .section-head { margin-bottom: 52px; }
+      .section-head.center { text-align: center; }
+      .section-head.center .section-lead { margin: 0 auto; }
+      h3 { font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--heading); letter-spacing: -.01em; margin-bottom: 8px; }
 
-      .agents { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      .agents span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); }
+      /* Problem / solution */
+      .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+      .compare-card { border: 1px solid var(--line); border-radius: 16px; padding: 28px; background: var(--panel); }
+      .compare-card.good { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
+      .compare-card .tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 16px; }
+      .compare-card .tag.bad { background: var(--err-soft); color: var(--err); }
+      .compare-card .tag.good { background: var(--ok-soft); color: var(--ok); }
+      .compare-card ul { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
+      .compare-card li { display: flex; gap: 10px; font-size: 15px; color: var(--muted); }
+      .compare-card li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; }
+      .compare-card.bad li svg { color: var(--err); }
+      .compare-card.good li svg { color: var(--ok); }
+      .call { margin-top: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 13px; line-height: 1.7; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+      .call .c { color: #7d8199; }
+      .call .k { color: #c4a7ff; }
+      .call .s { color: #9be29b; }
+      .call .f { color: #7cc4ff; }
 
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+      @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+      .step { position: relative; padding: 28px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+      .step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; margin-bottom: 18px; }
+      .step p { color: var(--muted); font-size: 15px; }
 
-      @media (max-width: 760px) {
-        .features { grid-template-columns: 1fr 1fr; }
-        .steps { grid-template-columns: 1fr; }
-      }
-      @media (max-width: 540px) {
-        .features, .features.two-col { grid-template-columns: 1fr; }
-        h1 { font-size: 30px; }
-        .logo { flex-direction: column; align-items: flex-start; gap: 14px; }
-      }
+      /* Feature rows */
+      .row { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+      .row > * { min-width: 0; }
+      .row + .row { margin-top: 96px; }
+      .row.flip .row-text { order: 2; }
+      @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 32px; } .row.flip .row-text { order: 0; } .row + .row { margin-top: 72px; } }
+      .row-text p { color: var(--muted); font-size: 17px; margin-bottom: 18px; }
+      .checks { list-style: none; display: grid; gap: 10px; }
+      .checks li { display: flex; gap: 10px; font-size: 15px; color: var(--fg); }
+      .checks svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; margin-top: 3px; }
 
-      .links { display: flex; gap: 28px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--line); }
-      .links a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.15s; }
-      .links a:hover { color: var(--accent-text); text-decoration: none; }
-      .links svg { width: 16px; height: 16px; }
+      .mock { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; font-size: 14px; }
+      .mock-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-soft); font-size: 13px; font-weight: 700; color: var(--muted); }
+      .mock-body { padding: 18px; }
 
-      .powered-by { display: flex; align-items: center; gap: 8px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
-      .powered-by a { display: inline-flex; align-items: center; gap: 6px; color: var(--heading); font-weight: 600; transition: opacity 0.15s; }
-      .powered-by a:hover { opacity: 0.8; text-decoration: none; }
-      .powered-by .webfuse-logo { height: 18px; width: auto; color: var(--heading); }
+      .score { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+      .ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+      .ring svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+      .ring b { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px; line-height: 1; color: var(--warn); font-weight: 800; }
+      .ring b small { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+      .score-meta strong { display: block; font-size: 16px; color: var(--heading); }
+      .score-meta span { font-size: 13px; color: var(--muted); }
+      .finding { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+      .finding i { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--warn-soft); color: var(--warn); font-style: normal; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+      .finding p { font-size: 13.5px; color: var(--fg); line-height: 1.5; }
+      .finding p code { background: none; color: var(--heading); padding: 0; font-weight: 700; }
+      .finding small { display: block; color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 11.5px; margin-top: 2px; }
+
+      .tools-list { display: grid; gap: 2px; }
+      .tool { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 11px 12px; border-radius: 10px; }
+      .tool:nth-child(2) { background: var(--accent-soft); }
+      .tool code { font-weight: 700; color: var(--heading); font-size: 13.5px; }
+      .tool p { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.45; }
+      .tool .badges { display: flex; gap: 6px; }
+      .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--bg-soft); color: var(--muted); border: 1px solid var(--line); }
+      .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+      .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+      .result { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--code-bg); color: var(--code-fg); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
+      .result .ok { color: #6ee7a0; }
+
+      .agents-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .agent { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+      .agent .logo { width: 34px; height: 34px; border-radius: 9px; background: #fff; border: 1px solid #e8e8ee; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .agent .logo svg { width: 20px; height: 20px; }
+      .agent strong { display: block; font-size: 14px; color: var(--heading); }
+      .agent span { font-size: 12px; color: var(--faint); }
+
+      /* Feature grid */
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+      .card { padding: 24px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+      .card .icon { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-text); margin-bottom: 16px; }
+      .card .icon svg { width: 21px; height: 21px; }
+      .card h3 { font-size: 16px; }
+      .card p { font-size: 14.5px; color: var(--muted); }
+
+      /* Code */
+      .code { background: var(--code-bg); color: var(--code-fg); border-radius: 16px; padding: 22px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 13.5px; line-height: 1.75; overflow-x: auto; box-shadow: var(--shadow); border: 1px solid var(--line-strong); }
+      .code .c { color: #7d8199; }
+      .code .k { color: #c4a7ff; }
+      .code .s { color: #9be29b; }
+      .code .f { color: #7cc4ff; }
+      .code .n { color: #ffb86b; }
+
+      /* FAQ */
+      .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
+      .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 0 22px; }
+      .faq summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 16.5px; color: var(--heading); display: flex; justify-content: space-between; gap: 16px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: '+'; font-size: 22px; line-height: 1; color: var(--faint); font-weight: 500; transition: transform .2s; }
+      .faq details[open] summary::after { transform: rotate(45deg); }
+      .faq details p { padding-bottom: 20px; color: var(--muted); font-size: 15.5px; }
+
+      /* CTA */
+      .cta-band { text-align: center; }
+      .cta-box { position: relative; overflow: hidden; border-radius: 24px; padding: 64px 24px; background: linear-gradient(135deg, #1d4ed8, #6d28d9); color: #fff; }
+      .cta-box h2 { color: #fff; }
+      .cta-box p { color: rgba(255,255,255,.82); font-size: 18px; max-width: 560px; margin: 0 auto 30px; }
+      .cta-box .try { border-color: transparent; }
+      .cta-box .btn-primary { background: #0b0b12; }
+      .cta-box .btn-primary:hover { background: #000; }
+
+      /* Footer */
+      footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-start; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+      .foot-links a { color: var(--muted); font-size: 14px; font-weight: 600; }
+      .foot-links a:hover { color: var(--heading); text-decoration: none; }
+      .foot-meta { font-size: 13px; color: var(--faint); display: grid; gap: 10px; }
+      .powered { display: inline-flex; align-items: center; gap: 8px; }
+      .powered a { color: var(--heading); display: inline-flex; }
+      .powered svg { height: 17px; width: auto; }
     </style>
   </head>
   <body>
-    <div class="container">
-      <div class="logo">
-        <div class="logo-left">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="6" fill="#2563eb"/>
-            <text x="16" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold" font-size="18" fill="white">W</text>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="WebMCP Inspector home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2563eb"/>
+            <path d="M8 11.5 16 7l8 4.5v9L16 25l-8-4.5z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="2.6" fill="#fff"/>
           </svg>
-          <span>WebMCP Inspector</span>
-        </div>
-        <div class="github-star-widget">
-          <iframe
-            src="https://ghbtns.com/github-btn.html?user=aogz&amp;repo=webmcpinspector&amp;type=star&amp;count=true"
-            title="GitHub stars for aogz/webmcpinspector"
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-
-      <h1>Inspect, test and improve <span class="accent">WebMCP</span> tools on any page</h1>
-
-      <p class="subtitle">
-        Open any page and see every tool it declares through
-        <a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP</a>,
-        whether from script or from forms. Run the tools, let a model use them, check with evals that it picks the right one, score how ready the
-        page is for agents, see exactly what an agent receives over MCP, and hand the live page to Claude, Codex, Cursor or Zed in one click. Nothing to install.
-      </p>
-
-      <div class="actions">
-        <a class="cta" href="/inspect/">Open Inspector <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
-      </div>
-
-      <div class="steps">
-        <div class="step">
-          <h3>Open any page</h3>
-          <p>Enter a URL. It opens in a live Webfuse session next to the inspector, with WebMCP available to the page.</p>
-        </div>
-        <div class="step">
-          <h3>Inspect and fix</h3>
-          <p>See every tool, run it, check its score, and add or fix tools right in the live page.</p>
-        </div>
-        <div class="step">
-          <h3>Hand it to your agent</h3>
-          <p>Send one prompt to your agent. It connects to the same page over MCP and uses its tools while you watch.</p>
+          WebMCP Inspector
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#start">Get started</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="header-actions">
+          <a class="gh-link" href="https://github.com/aogz/webmcpinspector" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58l-.02-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.2.7.82.58A12 12 0 0 0 12 .3"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="btn btn-primary btn-sm plausible-event-name=Open+Inspector" href="/inspect/">Open Inspector</a>
         </div>
       </div>
+    </header>
 
-      <section class="section">
-        <p class="section-label">Discover</p>
-        <h2>Every tool the page declares</h2>
-        <p class="section-lead">Kept up to date as the page adds and removes tools.</p>
-        <div class="features">
-          <div class="feature">
-            <h3>Script tools <span class="badge badge-purple">JS API</span></h3>
-            <p>Tools from <code>document.modelContext.registerTool()</code> with title, annotations, input and output schemas. Tools on the old <code>navigator.modelContext</code> are flagged.</p>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span>Built for the WebMCP standard</p>
+          <h1 id="hero-title">Make your website <span class="accent">agent&#8209;ready</span></h1>
+          <p class="lead">
+            AI agents are starting to use websites for people. WebMCP lets your site hand them real tools instead of making them guess
+            at buttons. WebMCP Inspector shows you what agents get from your site and helps you get it right.
+          </p>
+
+          <form class="try" action="/inspect/" method="get" role="search" aria-label="Inspect a page">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span class="sr-only">Page URL</span>
+              <input type="text" name="url" placeholder="https://your-website.com" required autocomplete="url" inputmode="url" />
+            </label>
+            <button class="btn btn-primary plausible-event-name=Inspect+URL" type="submit">
+              Inspect page
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
+            </button>
+          </form>
+          <p class="try-hint">No site yet? <button type="button" data-url="https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/">Try Chrome Labs' flight search demo</button></p>
+
+          <div class="proof">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nothing to install</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No changes to your site</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free and open source</span>
           </div>
-          <div class="feature">
-            <h3>Form tools <span class="badge badge-blue">HTML</span></h3>
-            <p>Forms with <code>toolname</code> and <code>tooldescription</code>, with the schema the browser derives, plus every other form that could become a tool.</p>
-          </div>
-          <div class="feature">
-            <h3>Live lifecycle</h3>
-            <p>Registrations, removals by <code>AbortSignal</code>, <code>toolactivated</code> and <code>toolcancel</code>, and forms an agent submits with <code>respondWith()</code>.</p>
+
+          <div class="shot" id="demo">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>webmcpinspector.com/inspect</span></div>
+            <video id="demo-video" src="/inspect/demo.mp4" poster="/inspect/webmcpinspector.png" preload="none" playsinline aria-label="WebMCP Inspector demo, 77 seconds"></video>
+            <button class="play plausible-event-name=Play+Demo" type="button" aria-label="Play the 77-second demo">
+              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>Watch the demo · 77s</span>
+            </button>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <p class="section-label">Test</p>
-        <h2>Run the tools, and let models run them</h2>
-        <p class="section-lead">Calls run in the real page, so you see what an agent would get.</p>
-        <div class="features two-col">
-          <div class="feature">
-            <h3>Run tools</h3>
-            <p>Arguments built from the schema, a JSON mode and example values. Inputs and results are checked against the schemas. Cancel, set a timeout, replay and diff calls.</p>
+      <section class="band" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="kicker">Why it matters</p>
+            <h2 id="why-title">Agents can click through your site.<br />Or you can give them tools.</h2>
+            <p class="section-lead">Without WebMCP, an agent reads pixels and markup and hopes it found the right button. With it, your site says exactly what it can do and how to ask.</p>
           </div>
-          <div class="feature">
-            <h3>Prompt debugger <span class="badge badge-green">Models</span></h3>
-            <p>Ask in plain words and watch Gemini Nano on your device, Claude, OpenAI or Gemini pick and call the page's tools, with your own key. Tools marked consequential ask you first.</p>
-          </div>
-          <div class="feature">
-            <h3>Evals <span class="badge badge-blue">Tests</span></h3>
-            <p>Write requests with the tool and arguments a model should choose, run them in one go, and see which pass. Rerun after changing a description, or compare models. Import and export as JSON.</p>
-          </div>
-          <div class="feature">
-            <h3>Injection test</h3>
-            <p>Append hostile text to every tool result, as a malicious review would arrive, and see whether the model starts calling tools you never asked for.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <p class="section-label">Improve</p>
-        <h2>Make the page ready for agents</h2>
-        <p class="section-lead">Find what confuses agents, fix it in place, and take the fix back to the site.</p>
-        <div class="features">
-          <div class="feature">
-            <h3>WebMCP score</h3>
-            <p>An A–F grade from 35 checks: names, descriptions, schemas, safety hints, invisible characters, instruction-like text and forms. Copy the report or a badge.</p>
-          </div>
-          <div class="feature">
-            <h3>Agent view</h3>
-            <p>Each tool as the page registered it, next to the copy an agent receives over MCP, with what was added, changed or dropped on the way.</p>
-          </div>
-          <div class="feature">
-            <h3>Build and export</h3>
-            <p>Turn any form into a tool or write a script tool in the live page. Export the markup, a <code>registerTool()</code> snippet, or a Webfuse extension.</p>
+          <div class="compare">
+            <div class="compare-card bad">
+              <span class="tag bad">Without WebMCP</span>
+              <h3>The agent guesses</h3>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Screenshots and DOM dumps on every step, slow and expensive</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Breaks when you rename a button or move a field</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>No way to say which actions need the user's OK</span></li>
+              </ul>
+            </div>
+            <div class="compare-card good">
+              <span class="tag good">With WebMCP</span>
+              <h3>Your site hands over tools</h3>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Named tools with typed inputs, called in one step</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Your own code runs, with the user's session, in your UI</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hints mark what is read-only and what needs confirmation</span></li>
+              </ul>
+              <div class="call" aria-label="Example tool call"><span class="c">// what the agent sends</span><br /><span class="f">searchFlights</span>({ <span class="k">origin</span>: <span class="s">"LON"</span>, <span class="k">destination</span>: <span class="s">"NYC"</span>, <span class="k">passengers</span>: 2 })</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <p class="section-label">Connect</p>
-        <h2>Your agent, on the same page</h2>
-        <div class="features two-col">
-          <div class="feature">
-            <h3>Connect your agent</h3>
-            <p>One click opens your agent with a prompt that connects it to this exact session over MCP and tells it to use the page's tools.</p>
-            <div class="agents"><span>Claude Desktop</span><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Zed</span><span>Any agent, by copying the prompt</span></div>
+      <section id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="kicker">How it works</p>
+            <h2 id="how-title">From URL to agent-ready in three steps</h2>
+            <p class="section-lead">Everything happens in a live copy of your page, so you can try ideas without touching production.</p>
           </div>
-          <div class="feature">
-            <h3>Activity and calls</h3>
-            <p>Every event and every call, from you, the prompt debugger or evals, with filters, JSON export and a one-click report for bug tickets.</p>
+          <div class="steps">
+            <div class="step">
+              <h3>Open your page</h3>
+              <p>Paste a URL. The page opens in a live Webfuse session next to the inspector, with WebMCP available in any browser.</p>
+            </div>
+            <div class="step">
+              <h3>See what agents see</h3>
+              <p>Every tool the page registers, with its schema and hints, a score with concrete fixes, and the exact copy an agent receives.</p>
+            </div>
+            <div class="step">
+              <h3>Fix it and prove it</h3>
+              <p>Add or fix tools in the live page, run them, test them with models and evals, then hand the page to your own agent.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="links">
-        <a href="https://developer.chrome.com/blog/webmcp-epp" target="_blank" rel="noopener noreferrer">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
-          Announcement
-        </a>
-        <a href="https://github.com/webmachinelearning/webmcp" target="_blank" rel="noopener noreferrer">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58l-.02-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.2.7.82.58A12 12 0 0 0 12 .3"/></svg>
-          WebMCP on GitHub
-        </a>
-        <a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
-          Specification
-        </a>
-        <a href="https://github.com/aogz/webmcpinspector" target="_blank" rel="noopener noreferrer">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
-          Source code
-        </a>
+      <section class="band" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Features</p>
+            <h2 id="features-title">Everything you need to ship WebMCP</h2>
+            <p class="section-lead">One place to discover, test, grade and improve the tools your site gives agents.</p>
+          </div>
+
+          <div class="row">
+            <div class="row-text">
+              <h3>See every tool your page offers</h3>
+              <p>Script tools from <code>document.modelContext.registerTool()</code> and form tools from <code>toolname</code> attributes, listed live as the page adds and removes them.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Input and output schemas, annotations and lifecycle events</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Run any tool from a form built from its schema</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Results validated, timed, replayed and diffed</span></li>
+              </ul>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-head">Tools · 4</div>
+              <div class="mock-body">
+                <div class="tools-list">
+                  <div class="tool"><code>searchFlights</code><span class="badges"><span class="pill">Script</span></span><p>Searches for flights with the given parameters.</p></div>
+                  <div class="tool"><code>listFlights</code><span class="badges"><span class="pill">Script</span><span class="pill ok">read-only</span></span><p>Returns the flights currently visible on the results page.</p></div>
+                  <div class="tool"><code>setFilters</code><span class="badges"><span class="pill">Script</span></span><p>Sets the filters for flights.</p></div>
+                </div>
+                <div class="result"><span class="ok">✓ Returned in 3 ms</span> via document.modelContext.executeTool()<br />[{ "airline": "Frontier Airlines", "price": 287, … }]</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row flip">
+            <div class="row-text">
+              <h3>Get a score, and a fix for every finding</h3>
+              <p>A grade from A to F based on 35 checks that catch what trips agents up, each with the change that fixes it.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Names, descriptions, schemas and safety hints</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hidden Unicode and text that reads like instructions to the agent</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A Markdown report and a "WebMCP ready" badge for your README</span></li>
+              </ul>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-head">Score</div>
+              <div class="mock-body">
+                <div class="score">
+                  <div class="ring">
+                    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--warn)" stroke-width="3" stroke-linecap="round" stroke-dasharray="77.9 97.4"/></svg>
+                    <b>B<small>80</small></b>
+                  </div>
+                  <div class="score-meta"><strong>WebMCP score</strong><span>6 tools · 0 errors · 5 warnings</span></div>
+                </div>
+                <div class="finding"><i>!</i><p><code>placeOrder</code> looks like it changes something for the user, but has no <code>consequentialHint</code>.<small>consequential-hint</small></p></div>
+                <div class="finding"><i>!</i><p><code>placeOrder</code> The description "Place the order" is too short to tell an agent when to use the tool.<small>description-short</small></p></div>
+                <div class="finding"><i>!</i><p><code>reserveTable</code> Parameter without a description: <code>seating</code>.<small>param-undocumented</small></p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-text">
+              <h3>Test with real agents, on the same page</h3>
+              <p>One click opens your agent with a prompt that connects it to this exact session over MCP. It uses the page's tools while you watch every call.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Prompt debugger with Claude, OpenAI, Gemini or on-device Gemini Nano</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Evals that check a model picks the right tool with the right arguments</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An injection test that feeds hostile text back through tool results</span></li>
+              </ul>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-head">Connect your agent</div>
+              <div class="mock-body">
+                <div class="agents-grid">
+                  <div class="agent"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757"/></svg></span><div><strong>Claude Code</strong><span>Opens a terminal</span></div></div>
+                  <div class="agent"><span class="logo"><svg viewBox="3 3 18 18" aria-hidden="true"><defs><linearGradient id="codex-logo-gradient" gradientUnits="userSpaceOnUse" x1="12" x2="12" y1="3" y2="21"><stop stop-color="#B1A7FF"></stop><stop offset=".5" stop-color="#7A9DFF"></stop><stop offset="1" stop-color="#3941FF"></stop></linearGradient></defs><path d="M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388zm3.482 10.565a.637.637 0 000 1.272h3.636a.637.637 0 100-1.272h-3.636zM8.462 9.23a.637.637 0 00-1.106.631l1.272 2.224-1.266 2.136a.636.636 0 101.095.649l1.454-2.455a.636.636 0 00.005-.64L8.462 9.23z" fill="url(#codex-logo-gradient)"/></svg></span><div><strong>Codex</strong><span>New chat</span></div></div>
+                  <div class="agent"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z" fill="#0a1035" fill-rule="evenodd"/></svg></span><div><strong>Cursor</strong><span>New chat</span></div></div>
+                  <div class="agent"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z" fill="#084CCF"/></svg></span><div><strong>Zed</strong><span>Agent panel</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top: 96px">
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <h3>Agent view</h3>
+              <p>Each tool as the page registered it, next to the copy an MCP client receives, with what changed on the way.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14.7 6.3 3 3M4 20l1-4L16.3 4.7a2.1 2.1 0 0 1 3 3L8 19z"/></svg></div>
+              <h3>Build in the live page</h3>
+              <p>Write a script tool or turn any form into a tool, and register it on the page to try it before you ship.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+              <h3>Export the fix</h3>
+              <p>Take your changes back to the site as form markup, a <code>registerTool()</code> snippet or a Webfuse extension.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+              <h3>Activity and calls</h3>
+              <p>Every event and call in one log, with filters, JSON export and a one-click report for bug tickets.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+              <h3>Shareable links</h3>
+              <p><code>/inspect/?url=</code> opens any page straight in the inspector, so a link is all a teammate needs.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></div>
+              <h3>Private by default</h3>
+              <p>API keys stay in your browser and go only to the model provider. Analytics see the host name, never the URL.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="start" aria-labelledby="start-title">
+        <div class="wrap">
+          <div class="row">
+            <div class="row-text">
+              <p class="kicker">Get started</p>
+              <h2 id="start-title">Your first tool is a few lines of JavaScript</h2>
+              <p>Register a tool with <code>document.modelContext</code>, describe what it does, and let your existing code do the work. Then open the page in the inspector to see it the way an agent will.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Or add <code>toolname</code> and <code>tooldescription</code> to a form you already have</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Build panel writes this code for you</span></li>
+              </ul>
+              <p style="margin-top: 22px"><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">Read the WebMCP specification →</a></p>
+            </div>
+            <pre class="code" aria-label="Example: registering a WebMCP tool"><code><span class="k">await</span> document.modelContext.<span class="f">registerTool</span>({
+  <span class="k">name</span>: <span class="s">"addToCart"</span>,
+  <span class="k">description</span>: <span class="s">"Add a product to the cart. Returns the cart total."</span>,
+  <span class="k">inputSchema</span>: {
+    <span class="k">type</span>: <span class="s">"object"</span>,
+    <span class="k">properties</span>: {
+      <span class="k">productId</span>: { <span class="k">type</span>: <span class="s">"string"</span>, <span class="k">description</span>: <span class="s">"Product SKU"</span> },
+      <span class="k">quantity</span>: { <span class="k">type</span>: <span class="s">"integer"</span>, <span class="k">minimum</span>: <span class="n">1</span> },
+    },
+    <span class="k">required</span>: [<span class="s">"productId"</span>],
+  },
+  <span class="k">annotations</span>: { <span class="k">consequentialHint</span>: <span class="n">true</span> },
+  <span class="k">async</span> <span class="f">execute</span>({ productId, quantity = <span class="n">1</span> }) {
+    <span class="k">const</span> cart = <span class="k">await</span> <span class="f">addToCart</span>(productId, quantity);
+    <span class="k">return</span> { total: cart.total };
+  },
+});</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="kicker">FAQ</p>
+            <h2 id="faq-title">Questions, answered</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>What is WebMCP?</summary>
+              <p>WebMCP is a proposed web standard, developed in the <a href="https://github.com/webmachinelearning/webmcp" target="_blank" rel="noopener noreferrer">W3C Web Machine Learning Community Group</a>, that lets a web page give AI agents a set of tools, such as searching flights or adding an item to a cart, instead of making them work through the page's buttons and forms.</p>
+            </details>
+            <details>
+              <summary>Do I need to install anything?</summary>
+              <p>No. WebMCP Inspector runs in the browser. You paste a URL and the page opens in a live Webfuse session next to the inspector. There is no browser extension to install and nothing to change on the site.</p>
+            </details>
+            <details>
+              <summary>Which browsers does it work in?</summary>
+              <p>Any modern browser. Where the browser has its own WebMCP, as Chrome does, the page uses it. Everywhere else the page gets a WebMCP polyfill inside the session.</p>
+            </details>
+            <details>
+              <summary>Does it change my website?</summary>
+              <p>No. Tools you build or forms you change in the inspector live only in your inspection session and your browser. You can export them as markup, a <code>registerTool()</code> snippet or a Webfuse extension when you want to ship them.</p>
+            </details>
+            <details>
+              <summary>What happens to my API keys?</summary>
+              <p>The prompt debugger uses your own key for Claude, OpenAI or Gemini. It stays in your browser and is sent only to that provider. Gemini Nano runs on your device and needs no key.</p>
+            </details>
+            <details>
+              <summary>Is it free?</summary>
+              <p>Yes. WebMCP Inspector is free to use and <a href="https://github.com/aogz/webmcpinspector" target="_blank" rel="noopener noreferrer">open source</a> under the MIT license.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="cta-box">
+            <h2 id="cta-title">See your site the way agents do</h2>
+            <p>Paste a URL and find out in a minute what your site gives AI agents today.</p>
+            <form class="try" action="/inspect/" method="get" aria-label="Inspect a page">
+              <label>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                <span class="sr-only">Page URL</span>
+                <input type="text" name="url" placeholder="https://your-website.com" required autocomplete="url" inputmode="url" />
+              </label>
+              <button class="btn btn-primary plausible-event-name=Inspect+URL" type="submit">Inspect page</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-meta">
+          <a class="brand" href="/">WebMCP Inspector</a>
+          <span>Free and open source, MIT license.</span>
+          <span class="powered">Powered by
+            <a href="https://www.webfuse.com" target="_blank" rel="noopener noreferrer" aria-label="Webfuse">
+              <svg viewBox="0 0 1000 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M870 34.9704L870 215.029C870 239.229 893.947 256.363 916.33 247.736C965.249 228.881 1000 181.04 1000 124.998C1000 68.9582 965.249 21.117 916.33 2.26156C912.323 0.71762 908.262 2.65401e-05 904.302 2.58477e-05C886.139 -0.00348629 870 15.1026 870 34.9704Z" fill="url(#webfuse-logo-gradient)"/><path d="M870 201.488C890.876 201.488 909.776 192.919 923.47 179.084C937.162 165.253 945.645 146.122 945.645 125.072C945.645 82.9373 911.713 48.6601 870 48.6601L870 201.488Z" fill="white" fill-opacity="0.25"/><path d="M736.398 200.834C704.684 200.834 682.462 177.749 682.462 144.74C682.462 111.3 704.252 88.2154 735.535 88.2154C767.465 88.2154 787.745 109.574 787.745 142.799V150.781L707.488 150.997C709.43 169.767 719.354 179.259 736.829 179.259C751.284 179.259 760.777 173.65 763.797 163.51H788.177C783.646 186.811 764.229 200.834 736.398 200.834ZM735.751 109.79C720.217 109.79 710.724 118.204 708.135 134.169H761.64C761.64 119.498 751.5 109.79 735.751 109.79Z" fill="currentColor"/><path d="M587.126 165.668H612.153C612.369 174.945 619.272 180.77 631.354 180.77C643.651 180.77 650.34 175.808 650.34 168.041C650.34 162.647 647.535 158.764 638.042 156.606L618.841 152.076C599.64 147.761 590.363 138.7 590.363 121.656C590.363 100.729 608.054 88.2154 632.648 88.2154C656.596 88.2154 672.777 102.023 672.993 122.734H647.966C647.751 113.673 641.71 107.848 631.57 107.848C621.214 107.848 615.173 112.594 615.173 120.577C615.173 126.618 619.92 130.501 628.981 132.659L648.182 137.189C666.089 141.288 675.15 149.487 675.15 165.883C675.15 187.458 656.812 200.834 630.491 200.834C603.954 200.834 587.126 186.595 587.126 165.668Z" fill="currentColor"/><path d="M550.398 91.4517H576.718V198.029H552.339L550.398 183.79C543.925 193.93 530.118 200.834 515.879 200.834C491.284 200.834 476.829 184.222 476.829 158.117V91.4517H503.15V148.84C503.15 169.12 511.132 177.318 525.803 177.318C542.415 177.318 550.398 167.61 550.398 147.33V91.4517Z" fill="currentColor"/><path d="M400.915 91.4517H416.233V78.5071C416.233 49.5973 431.551 37.5156 454.636 37.5156C458.735 37.5156 463.697 37.7314 468.228 38.5943V61.0318H458.951C445.574 61.0318 442.338 67.9356 442.338 78.5071V91.4517H467.796V113.458H442.338V198.029H416.233V113.458H400.915V91.4517Z" fill="currentColor"/><path d="M309.184 198.029H284.805V37.5156H311.125V106.985C318.029 95.1194 332.268 87.9998 348.449 87.9998C378.869 87.9998 397.423 111.732 397.423 145.388C397.423 178.181 377.359 200.834 346.723 200.834C330.758 200.834 317.166 193.715 310.91 181.417L309.184 198.029ZM311.341 144.309C311.341 163.51 323.207 176.671 341.33 176.671C359.884 176.671 370.886 163.295 370.886 144.309C370.886 125.324 359.884 111.732 341.33 111.732C323.207 111.732 311.341 125.108 311.341 144.309Z" fill="currentColor"/><path d="M218.864 200.834C187.15 200.834 164.928 177.749 164.928 144.74C164.928 111.3 186.718 88.2154 218.001 88.2154C249.931 88.2154 270.211 109.574 270.211 142.799V150.781L189.954 150.997C191.896 169.767 201.82 179.259 219.296 179.259C233.751 179.259 243.243 173.65 246.264 163.51H270.643C266.112 186.811 246.695 200.834 218.864 200.834ZM218.217 109.79C202.683 109.79 193.191 118.204 190.602 134.169H244.106C244.106 119.498 233.966 109.79 218.217 109.79Z" fill="currentColor"/><path d="M34.5191 198.029L0 91.4517H27.3996L41.4229 137.19C43.7961 145.604 45.9535 154.881 47.8952 164.805C49.8369 154.449 51.7787 147.761 55.2306 137.19L69.9012 91.4517H96.6535L110.893 137.19C112.187 141.504 116.502 157.47 117.796 164.589C119.522 156.607 122.974 143.878 124.916 137.19L139.155 91.4517H166.986L130.094 198.029H105.499L90.8283 151.86C86.5135 137.837 84.1404 127.697 83.2774 122.303C82.1987 127.265 80.2569 134.816 74.8633 152.292L60.1927 198.029H34.5191Z" fill="currentColor"/><defs><linearGradient id="webfuse-logo-gradient" x1="904.07" y1="303.509" x2="1073.41" y2="91.4966" gradientUnits="userSpaceOnUse"><stop stop-color="#760DFF"/><stop offset="1" stop-color="#10CDFF"/></linearGradient></defs></svg>
+            </a>
+          </span>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/inspect/">Open Inspector</a>
+          <a href="https://github.com/aogz/webmcpinspector" target="_blank" rel="noopener noreferrer">Source code</a>
+          <a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP specification</a>
+          <a href="https://github.com/webmachinelearning/webmcp" target="_blank" rel="noopener noreferrer">WebMCP explainer</a>
+          <a href="https://developer.chrome.com/blog/webmcp-epp" target="_blank" rel="noopener noreferrer">WebMCP in Chrome</a>
+          <a href="https://github.com/GoogleChromeLabs/webmcp-tools" target="_blank" rel="noopener noreferrer">Demos</a>
+        </nav>
       </div>
+    </footer>
 
-      <div class="powered-by">
-        Powered by
-        <a href="https://www.webfuse.com" target="_blank" rel="noopener noreferrer">
-          <svg class="webfuse-logo" viewBox="0 0 1000 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Webfuse"><path d="M870 34.9704L870 215.029C870 239.229 893.947 256.363 916.33 247.736C965.249 228.881 1000 181.04 1000 124.998C1000 68.9582 965.249 21.117 916.33 2.26156C912.323 0.71762 908.262 2.65401e-05 904.302 2.58477e-05C886.139 -0.00348629 870 15.1026 870 34.9704Z" fill="url(#webfuse-logo-gradient)"/>
-<path d="M870 201.488C890.876 201.488 909.776 192.919 923.47 179.084C937.162 165.253 945.645 146.122 945.645 125.072C945.645 82.9373 911.713 48.6601 870 48.6601L870 201.488Z" fill="white" fill-opacity="0.25"/>
-<path d="M736.398 200.834C704.684 200.834 682.462 177.749 682.462 144.74C682.462 111.3 704.252 88.2154 735.535 88.2154C767.465 88.2154 787.745 109.574 787.745 142.799V150.781L707.488 150.997C709.43 169.767 719.354 179.259 736.829 179.259C751.284 179.259 760.777 173.65 763.797 163.51H788.177C783.646 186.811 764.229 200.834 736.398 200.834ZM735.751 109.79C720.217 109.79 710.724 118.204 708.135 134.169H761.64C761.64 119.498 751.5 109.79 735.751 109.79Z" fill="currentColor"/>
-<path d="M587.126 165.668H612.153C612.369 174.945 619.272 180.77 631.354 180.77C643.651 180.77 650.34 175.808 650.34 168.041C650.34 162.647 647.535 158.764 638.042 156.606L618.841 152.076C599.64 147.761 590.363 138.7 590.363 121.656C590.363 100.729 608.054 88.2154 632.648 88.2154C656.596 88.2154 672.777 102.023 672.993 122.734H647.966C647.751 113.673 641.71 107.848 631.57 107.848C621.214 107.848 615.173 112.594 615.173 120.577C615.173 126.618 619.92 130.501 628.981 132.659L648.182 137.189C666.089 141.288 675.15 149.487 675.15 165.883C675.15 187.458 656.812 200.834 630.491 200.834C603.954 200.834 587.126 186.595 587.126 165.668Z" fill="currentColor"/>
-<path d="M550.398 91.4517H576.718V198.029H552.339L550.398 183.79C543.925 193.93 530.118 200.834 515.879 200.834C491.284 200.834 476.829 184.222 476.829 158.117V91.4517H503.15V148.84C503.15 169.12 511.132 177.318 525.803 177.318C542.415 177.318 550.398 167.61 550.398 147.33V91.4517Z" fill="currentColor"/>
-<path d="M400.915 91.4517H416.233V78.5071C416.233 49.5973 431.551 37.5156 454.636 37.5156C458.735 37.5156 463.697 37.7314 468.228 38.5943V61.0318H458.951C445.574 61.0318 442.338 67.9356 442.338 78.5071V91.4517H467.796V113.458H442.338V198.029H416.233V113.458H400.915V91.4517Z" fill="currentColor"/>
-<path d="M309.184 198.029H284.805V37.5156H311.125V106.985C318.029 95.1194 332.268 87.9998 348.449 87.9998C378.869 87.9998 397.423 111.732 397.423 145.388C397.423 178.181 377.359 200.834 346.723 200.834C330.758 200.834 317.166 193.715 310.91 181.417L309.184 198.029ZM311.341 144.309C311.341 163.51 323.207 176.671 341.33 176.671C359.884 176.671 370.886 163.295 370.886 144.309C370.886 125.324 359.884 111.732 341.33 111.732C323.207 111.732 311.341 125.108 311.341 144.309Z" fill="currentColor"/>
-<path d="M218.864 200.834C187.15 200.834 164.928 177.749 164.928 144.74C164.928 111.3 186.718 88.2154 218.001 88.2154C249.931 88.2154 270.211 109.574 270.211 142.799V150.781L189.954 150.997C191.896 169.767 201.82 179.259 219.296 179.259C233.751 179.259 243.243 173.65 246.264 163.51H270.643C266.112 186.811 246.695 200.834 218.864 200.834ZM218.217 109.79C202.683 109.79 193.191 118.204 190.602 134.169H244.106C244.106 119.498 233.966 109.79 218.217 109.79Z" fill="currentColor"/>
-<path d="M34.5191 198.029L0 91.4517H27.3996L41.4229 137.19C43.7961 145.604 45.9535 154.881 47.8952 164.805C49.8369 154.449 51.7787 147.761 55.2306 137.19L69.9012 91.4517H96.6535L110.893 137.19C112.187 141.504 116.502 157.47 117.796 164.589C119.522 156.607 122.974 143.878 124.916 137.19L139.155 91.4517H166.986L130.094 198.029H105.499L90.8283 151.86C86.5135 137.837 84.1404 127.697 83.2774 122.303C82.1987 127.265 80.2569 134.816 74.8633 152.292L60.1927 198.029H34.5191Z" fill="currentColor"/>
-<defs>
-<linearGradient id="webfuse-logo-gradient" x1="904.07" y1="303.509" x2="1073.41" y2="91.4966" gradientUnits="userSpaceOnUse">
-<stop stop-color="#760DFF"/>
-<stop offset="1" stop-color="#10CDFF"/>
-</linearGradient>
-</defs></svg>
-        </a>
-      </div>
-    </div>
+    <script>
+      (function () {
+        var shot = document.getElementById("demo");
+        var video = document.getElementById("demo-video");
+        shot.querySelector(".play").addEventListener("click", function () {
+          shot.classList.add("playing");
+          video.controls = true;
+          video.play();
+        });
+        video.addEventListener("play", function () { shot.classList.add("playing"); video.controls = true; });
+
+        document.querySelectorAll(".try input").forEach(function (input) {
+          input.addEventListener("blur", function () {
+            var v = input.value.trim();
+            if (v && !/^https?:\/\//i.test(v)) input.value = "https://" + v;
+          });
+        });
+        document.querySelectorAll(".try").forEach(function (form) {
+          form.addEventListener("submit", function () {
+            var input = form.querySelector("input");
+            var v = input.value.trim();
+            if (v && !/^https?:\/\//i.test(v)) input.value = "https://" + v;
+          });
+        });
+        document.querySelectorAll("[data-url]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            location.href = "/inspect/?url=" + encodeURIComponent(button.getAttribute("data-url"));
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

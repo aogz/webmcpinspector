@@ -244,7 +244,7 @@ src/
     jsonSchema.ts         Validation, schema checks, example values
   __tests__/              Vitest suites
 public/
-  demo.mp4
+  demo.mp4, og.png        Demo video and social preview image
   extension/manifest.json
   fixtures/kitchen-sink.html
   landing.html

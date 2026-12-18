@@ -12,7 +12,7 @@ RUN npm test && npm run build
 
 FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html/inspect
-COPY --from=build /app/public/landing.html /usr/share/nginx/html/landing.html
+COPY --from=build /app/public/landing.html /app/public/robots.txt /app/public/sitemap.xml /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 CMD wget -qO- http://127.0.0.1/healthz || exit 1
