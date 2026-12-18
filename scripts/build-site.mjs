@@ -17,6 +17,7 @@ const sitesData = Object.fromEntries(
   ),
 );
 const NEWS_DIR = "content/news";
+fs.rmSync(OUT, { recursive: true, force: true });
 
 const pick = (re) => landing.match(re)?.[0] ?? "";
 const baseCss = pick(/<style>[\s\S]*?<\/style>/).replace(/^<style>|<\/style>$/g, "");
@@ -154,7 +155,6 @@ const methodology = `
   <div class="note">
     <p>Each site is opened in WebMCP Inspector in Chrome with WebMCP turned on, through a Webfuse session, and read once its tool list has stopped changing for ten seconds. The inspector then runs the same checks as its Score panel: tool names, descriptions, input schemas, safety hints, hidden text and what MCP clients lose.</p>
     <p>A site starts at 100 and loses 12 points for each error and 4 for each warning. A is 90 or more, B 75, C 60, D 40, anything lower an F. Sites without any tools have no score. Results reflect the page on the scan date; open a site in the inspector to see it live.</p>
-    <p>Want a site added or rescanned? <a href="https://github.com/aogz/webmcpinspector/issues/new?title=Leaderboard%3A%20" target="_blank" rel="noopener noreferrer">Open an issue</a> or run <code>npm run scan -- https://example.com</code> and send a pull request.</p>
   </div>`;
 
 if (scanned) {
