@@ -4,7 +4,7 @@ Inspect, test and improve the [WebMCP](https://webmachinelearning.github.io/webm
 
 There is no browser extension to install and nothing to change on the site. Paste a URL and the page opens in a [Webfuse](https://www.webfuse.com) session embedded right next to the inspector. The page uses the browser's own WebMCP where it has one (Chrome), and Webfuse's polyfill everywhere else.
 
-![WebMCP Inspector listing the tools of Chrome Labs' flight search demo](./public/webmcpinspector.png)
+![WebMCP Inspector listing the 12 WebMCP tools on reebok.com](./public/webmcpinspector.jpg)
 
 ▶ [Watch the 92-second demo](https://webmcpinspector.com/inspect/demo.mp4) on reebok.com: its 12 WebMCP tools, a catalog search, a tool that opens a product page, then the Score, Agent view, Build, Prompt and Connect your agent panels.
 
