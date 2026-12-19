@@ -137,6 +137,10 @@ WebMCP is developed in the open in the W3C [Web Machine Learning Community Group
 
 Even good tools only help when agents use them. Coding agents that drive a browser often don't look for WebMCP tools unless they're told to, so tell your agent the page has tools.
 
+## Add WebMCP to your site
+
+The step-by-step guide, [How to add WebMCP to your website](/how-to-add-webmcp/), covers origin trial tokens, the polyfill, form and script tools, and testing them with real agents.
+
 ## Check your own site
 
 [WebMCP Inspector](/) opens any page in a live session with WebMCP available in every browser. It lists the tools the page registers, runs them, scores them against these practices, and lets you test them with Claude, Codex or Cursor. To see how other sites do it, the [leaderboard](/sites/) grades the tools that real websites register.
