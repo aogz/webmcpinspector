@@ -1,7 +1,7 @@
 ---
 title: "What is WebMCP? The web standard that gives AI agents tools"
 summary: "WebMCP lets a website hand AI agents real tools, JavaScript functions with a description and an input schema, instead of making them guess at buttons. How it works, the two APIs, which browsers support it and how to check your own site."
-updated: 2026-12-18
+updated: 2026-12-20
 ---
 
 ## WebMCP in short
@@ -104,20 +104,22 @@ The two complement each other. WebMCP isn't meant for fully autonomous agents wi
 
 ## Browser and agent support
 
-As of December 18, 2026, according to the specification's [implementation status](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md):
+As of December 20, 2026, according to the specification's [implementation status](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md) and the browsers' standards positions:
 
 | Browser or agent | Status |
 | --- | --- |
 | Opera | Supported in Opera AI (Opera One, GX and Air) and Neon Chat |
 | ChatGPT Desktop | Supported |
-| Chrome | Origin trial from Chrome 149; for local testing, enable `chrome://flags/#enable-webmcp-testing` |
+| Chrome | Origin trial from Chrome 149 to 166, ending May 25, 2027; for local testing, enable `chrome://flags/#enable-webmcp-testing` |
 | Edge | Origin trial from Edge 150 |
 | Brave | Coming to Leo AI in Brave 1.102.2, expected January 5, 2027 |
 | Meta Ray-Ban Display | Coming soon for web apps, off by default |
-| Firefox | No implementation; standards position under discussion |
-| Safari | No implementation; standards position under discussion |
+| Firefox | No implementation; Mozilla's standards position is positive |
+| Safari | No implementation; WebKit opposes the proposal |
 
 The [`@w3c/webmcp-polyfill`](https://www.npmjs.com/package/@w3c/webmcp-polyfill) package adds `document.modelContext` where a browser lacks it, so you can register and test tools anywhere. An agent still needs browser support to call them. Type definitions are in [`webmcp-types`](https://www.npmjs.com/package/webmcp-types).
+
+The [WebMCP browser support](/webmcp-browser-support/) page tracks each browser in detail and is kept up to date.
 
 Inside iframes, tools are controlled by the `tools` permissions policy. Same-origin frames can register tools by default; a cross-origin iframe needs `allow="tools"`.
 

@@ -26,7 +26,7 @@ Keep each tool to one job. `searchProducts` and `addToCart` are better than one 
 
 ## Step 2: Make WebMCP available on the page
 
-Browser support is still rolling out, so cover three cases:
+Browser support is still rolling out ([which browsers support WebMCP](/webmcp-browser-support/)), so cover three cases:
 
 - **Chrome and Edge** run WebMCP as origin trials. Register your origin for the [Chrome origin trial](https://developer.chrome.com/blog/ai-webmcp-origin-trial) (Edge runs its own) and add the token to your pages:
 
