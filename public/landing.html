@@ -182,7 +182,7 @@
       .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
       .site-header .wrap { display: flex; align-items: center; gap: 30px; height: 66px; }
       .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
-      .brand svg { width: 28px; height: 26px; }
+      .brand svg { width: 28px; height: 26px; flex-shrink: 0; }
       .brand .m1 { fill: var(--a1); }
       .brand .m2 { fill: var(--ink); stroke: var(--bg); stroke-width: 1.6; stroke-linejoin: round; }
       .nav { display: flex; gap: 24px; }
@@ -200,9 +200,9 @@
 
       /* Hero */
       .hero { padding: 72px 0 96px; }
-      .hero .wrap { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 64px; align-items: center; }
+      .hero .wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 60px; align-items: center; }
       @media (max-width: 1000px) { .hero .wrap { grid-template-columns: 1fr; gap: 56px; } }
-      h1 { font-size: clamp(48px, 7vw, 84px); line-height: .93; font-weight: 900; letter-spacing: -.05em; margin-bottom: 26px; }
+      h1 { font-size: clamp(46px, 6.4vw, 78px); line-height: .93; font-weight: 900; letter-spacing: -.05em; margin-bottom: 26px; }
       .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--text); margin-bottom: 30px; }
       .try { display: flex; gap: 8px; border: 2px solid var(--ink); border-radius: 14px; padding: 6px; background: var(--bg); }
       .try label { display: flex; flex: 1; min-width: 0; }
@@ -409,7 +409,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap">
           <div>
-            <h1 id="hero-title">Watch agents use your site.</h1>
+            <h1 id="hero-title">Make your website agent&#8209;ready.</h1>
             <p class="lead">WebMCP Inspector opens your page next to every tool it hands AI agents. Run them, grade them, then connect Claude Code, Codex or Cursor and watch each call land.</p>
             <form class="try" action="/inspect/" method="get" role="search" aria-label="Inspect a page">
               <label><span class="sr-only">Your page's address</span><input type="text" name="url" placeholder="your-website.com" required autocomplete="url" inputmode="url" /></label>
