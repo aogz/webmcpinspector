@@ -7,13 +7,13 @@ function ensureStyle() {
   style.id = STYLE_ID;
   style.textContent = `
     @keyframes webmcp-inspector-glow {
-      0% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
-      30% { box-shadow: 0 0 0 3px rgba(59,130,246,.45), 0 0 24px 4px rgba(99,160,255,.25); }
-      100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+      0% { box-shadow: 0 0 0 0 rgba(255,214,10,0); }
+      30% { box-shadow: 0 0 0 4px rgba(255,214,10,.9), 0 0 24px 6px rgba(255,228,92,.45); }
+      100% { box-shadow: 0 0 0 0 rgba(255,214,10,0); }
     }
     .webmcp-inspector-glow { animation: webmcp-inspector-glow 1.6s ease-out 1; }
     @media (prefers-reduced-motion: reduce) {
-      .webmcp-inspector-glow { animation: none; outline: 2px solid rgba(59,130,246,.6); outline-offset: 3px; }
+      .webmcp-inspector-glow { animation: none; outline: 4px solid #ffd60a; outline-offset: 3px; }
     }`;
   document.head.appendChild(style);
 }
@@ -53,7 +53,7 @@ export function highlight(el: HTMLElement) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   const saved = { outline: el.style.outline, offset: el.style.outlineOffset };
-  el.style.outline = "3px solid #3b82f6";
+  el.style.outline = "4px solid #ffd60a";
   el.style.outlineOffset = "4px";
   current = {
     el,

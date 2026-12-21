@@ -7,16 +7,19 @@
   --panel-2: #f4f4f5;
   --line: #ececee;
   --line-strong: #dcdce0;
-  --fg: #17171c;
+  --fg: #15171c;
   --muted: #6b6b76;
   --faint: #9a9aa4;
-  --ink: #0a0a0f;
+  --ink: #15171c;
   --ink-fg: #ffffff;
   --ink-hover: #2a2a33;
-  --accent: #3d63f5;
+  --accent: #6b4eff;
   --accent-fg: #ffffff;
-  --accent-soft: #eef2fe;
-  --accent-text: #3d63f5;
+  --accent-soft: #f0edff;
+  --accent-text: #5a3df0;
+  --marker: #ffe45c;
+  --on-marker: #15171c;
+  --dash: #8a90a0;
   --ok: #16a34a;
   --ok-soft: #ecfdf3;
   --warn: #c2410c;
@@ -42,10 +45,11 @@
   --ink: #fafafa;
   --ink-fg: #09090b;
   --ink-hover: #d9d9de;
-  --accent: #7b96ff;
+  --accent: #9d8cff;
   --accent-fg: #09090b;
-  --accent-soft: #151a2e;
-  --accent-text: #8ea6ff;
+  --accent-soft: #1c1733;
+  --accent-text: #b3a5ff;
+  --dash: #7c8292;
   --ok: #4ade80;
   --ok-soft: #0d1f14;
   --warn: #fb923c;
@@ -72,10 +76,11 @@
     --ink: #fafafa;
     --ink-fg: #09090b;
     --ink-hover: #d9d9de;
-    --accent: #7b96ff;
+    --accent: #9d8cff;
     --accent-fg: #09090b;
-    --accent-soft: #151a2e;
-    --accent-text: #8ea6ff;
+    --accent-soft: #1c1733;
+    --accent-text: #b3a5ff;
+    --dash: #7c8292;
     --ok: #4ade80;
     --ok-soft: #0d1f14;
     --warn: #fb923c;
@@ -115,8 +120,8 @@
   --color-info-soft: var(--info-soft);
   --color-code: var(--code);
   --color-scrim: var(--scrim);
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html,
@@ -130,12 +135,11 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -154,5 +158,26 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* A WebMCP tool, marked the way the landing page marks it: a highlighter swipe behind the name. */
+.hl {
+  color: var(--on-marker);
+  background: linear-gradient(transparent 38%, var(--marker) 38%);
+  border-radius: 2px;
+  padding: 0 3px;
+  margin: 0 -3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:root[data-theme="dark"] .hl {
+  background: var(--marker);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hl {
+    background: var(--marker);
   }
 }

@@ -173,11 +173,10 @@ export default function App() {
       {sidebarOpen ? (
         <aside className="flex h-[48vh] w-full flex-col overflow-hidden border-b border-line bg-panel md:h-auto md:w-[400px] md:min-w-[400px] md:border-b-0 md:border-r">
           <header className="flex items-center gap-1 border-b border-line px-3 py-2">
-            <h1 className="flex flex-1 items-center gap-2 text-sm font-medium tracking-[-0.01em]">
-              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className="h-5 w-5 shrink-0">
-                <rect width="32" height="32" rx="8" fill="#2563eb" />
-                <path d="M8 11.5 16 7l8 4.5v9L16 25l-8-4.5z" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
-                <circle cx="16" cy="16" r="2.6" fill="#fff" />
+            <h1 className="flex flex-1 items-center gap-2 text-sm font-black tracking-[-0.02em]">
+              <svg viewBox="0 0 30 28" aria-hidden="true" className="h-5 w-5 shrink-0">
+                <path d="M12 3l13 10-5.8.8 3.4 6.5-2.4 1.2-3.4-6.6L12 18.6z" fill="var(--accent)" />
+                <path d="M3 5l15 11.5-6.6.9 3.9 7.4-2.7 1.4-3.9-7.5L3 23z" fill="var(--ink)" stroke="var(--panel)" strokeWidth="1.6" strokeLinejoin="round" />
               </svg>
               WebMCP Inspector
             </h1>

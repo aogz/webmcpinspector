@@ -86,7 +86,7 @@ function ToolCard({ tool }: { tool: InspectedTool }) {
         {open ? <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" /> : <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" />}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-xs font-medium text-fg break-all">{tool.name}</span>
+            <span className="hl font-mono text-xs font-medium break-all">{tool.name}</span>
             <Badge tone={tool.source === "declarative" ? "accent" : tool.source === "injected" ? "info" : "neutral"}>
               {SOURCE_LABEL[tool.source]}
             </Badge>
@@ -214,7 +214,7 @@ function FormCard({ form }: { form: FormInfo }) {
   };
 
   return (
-    <div ref={ref} {...cardProps(open)}>
+    <div ref={ref} {...cardProps(open)} className={cx(cardProps(open).className, !isTool && "mx-2 my-1.5 rounded-lg border-2 border-dashed border-[color:var(--dash)]")}>
       <div className="flex items-start gap-2 px-3 py-2">
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex-1 min-w-0 flex items-start gap-2 text-left cursor-pointer">
           {open ? <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" /> : <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" />}
@@ -223,7 +223,7 @@ function FormCard({ form }: { form: FormInfo }) {
               <FileText className="h-3.5 w-3.5 text-faint" />
               <span className="text-xs font-medium text-fg truncate">{form.label}</span>
               <Badge>{form.method}</Badge>
-              {isTool && <Badge tone="accent">{form.augmented ? "Augmented" : "Tool"}</Badge>}
+              {isTool ? <Badge tone="accent">{form.augmented ? "Augmented" : "Tool"}</Badge> : <Badge>No tool yet</Badge>}
             </div>
             <p className="mt-0.5 text-[10px] text-faint">
               {form.fields.length} field{form.fields.length === 1 ? "" : "s"}
