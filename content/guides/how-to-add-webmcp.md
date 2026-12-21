@@ -118,7 +118,7 @@ The specification moved registration to `window.toolManager.registerTool()` in D
 Open your page in [WebMCP Inspector](/inspect/). It opens the page in a live session with WebMCP available in any browser, so you don't need the flag or the trial to check your work.
 
 - **Tools** lists every tool the page registers, from scripts and from forms, and updates as the page adds and removes them. Run any tool from a form built from its schema and see the result, how long it took and whether it matches the output schema.
-- **Score** grades your tools from A to F on 35 checks: names, descriptions, undocumented parameters, missing safety hints, hidden Unicode, and text that reads like instructions to the agent. Every finding comes with the change that fixes it.
+- **Score** grades your tools from A to F on 35 checks: names, descriptions, undocumented parameters, missing safety hints, hidden Unicode, and text that reads like instructions to the agent. Every finding comes with the change that fixes it, and the [WebMCP checklist](/webmcp-checklist/) explains each check.
 - **Agent view** shows each tool as you registered it next to the copy an MCP client receives, so you can see what changed on the way.
 - **Build** lets you fix things in the live page: rewrite a description, turn another form into a tool, or write a new script tool and register it to try it. Then export your changes as form markup, a `registerTool()` snippet or a Webfuse extension.
 

@@ -137,6 +137,8 @@ WebMCP is developed in the open in the W3C [Web Machine Learning Community Group
 - **Validate in code and return clear errors**, so the agent can correct itself and retry.
 - **Keep the UI in step.** When a tool changes something, the page should show it, because the person is watching the same page.
 
+The [WebMCP checklist](/webmcp-checklist/) turns these practices into 35 checks you can run on your page.
+
 Even good tools only help when agents use them. Coding agents that drive a browser often don't look for WebMCP tools unless they're told to, so tell your agent the page has tools.
 
 ## Add WebMCP to your site

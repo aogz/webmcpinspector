@@ -109,7 +109,7 @@ Your own browser doesn't need WebMCP for you to check your tools. [WebMCP Inspec
 
 - **Lists every tool** the page registers, from scripts and forms, and runs any of them from a form built from its schema.
 - **Flags the old API.** A tool registered on `navigator.modelContext`, which moved to `document.modelContext` in May 2026, gets a "legacy API" badge and a finding in the Score tab.
-- **Grades your tools** from A to F on 35 checks, with a fix for each finding.
+- **Grades your tools** from A to F on [35 checks](/webmcp-checklist/), with a fix for each finding.
 - **Connects real agents.** Claude Code, Codex, Cursor and Zed can call your tools through the inspector, so you can see how an agent uses them before browsers ship WebMCP to everyone.
 
 The [leaderboard](/sites/) shows the grades of tools that real websites register today.

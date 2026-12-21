@@ -159,7 +159,7 @@ const pages = [];
 const methodology = `
   <h2 class="section-title" id="method">How sites are scored</h2>
   <div class="note">
-    <p>Each site is opened in WebMCP Inspector in Chrome with WebMCP turned on, through a Webfuse session, and read once its tool list has stopped changing for ten seconds. The inspector then runs the same checks as its Score panel: tool names, descriptions, input schemas, safety hints, hidden text and what MCP clients lose.</p>
+    <p>Each site is opened in WebMCP Inspector in Chrome with WebMCP turned on, through a Webfuse session, and read once its tool list has stopped changing for ten seconds. The inspector then runs the same checks as its Score panel, listed in the <a href="/webmcp-checklist/">WebMCP checklist</a>: tool names, descriptions, input schemas, safety hints, hidden text and what MCP clients lose.</p>
     <p>A site starts at 100 and loses 12 points for each error and 4 for each warning. A is 90 or more, B 75, C 60, D 40, anything lower an F. Sites without any tools have no score. Sites that block automated browsers, such as behind a bot check, are left out rather than counted as having no tools. Results reflect the page on the scan date; open a site in the inspector to see it live.</p>
   </div>`;
 
