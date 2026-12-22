@@ -233,6 +233,22 @@ if (scanned) {
     }),
   );
   write("sites/data.json", JSON.stringify(sitesData, null, 2));
+  // The short version, for the getSiteScore tool.
+  const RANK = { error: 0, warning: 1 };
+  write(
+    "sites/scores.json",
+    JSON.stringify({
+      sites: withTools.map((s) => ({
+        host: host(s.url),
+        grade: s.grade,
+        score: s.score,
+        tools: s.tools.length,
+        problems: [...new Set([...s.findings].sort((a, b) => (RANK[a.severity] ?? 2) - (RANK[b.severity] ?? 2)).map((f) => f.message))].slice(0, 5),
+        scannedAt: s.scannedAt,
+        details: `${ORIGIN}/sites/${s.slug}/`,
+      })),
+    }),
+  );
   pages.push({ loc: "/sites/", lastmod: day(lastScan) });
 
   for (const s of withTools) {
@@ -455,3 +471,12 @@ ${all.map((p) => `  <url><loc>${ORIGIN}${p.loc}</loc>${p.lastmod ? `<lastmod>${p
 `,
 );
 console.log(`${OUT}: ${withTools.length} site pages, ${issues.length} news issues, ${all.length} sitemap URLs`);
+
+// Tools for AI agents, on every page here and the landing page. Off until SPECTACLES_KEY is set.
+const { SPECTACLES_KEY, SPECTACLES_URL } = process.env;
+if (SPECTACLES_KEY && withTools.length) {
+  const config = { key: SPECTACLES_KEY, endpoint: (SPECTACLES_URL || "https://spectacles.sh").replace(/\/$/, ""), example: host(withTools[0].url) };
+  write("agent-tools.js", fs.readFileSync("scripts/agent-tools.js", "utf8").replace('"__CONFIG__"', () => JSON.stringify(config)));
+} else {
+  write("agent-tools.js", "// No tools: SPECTACLES_KEY was not set when this was built.\n");
+}

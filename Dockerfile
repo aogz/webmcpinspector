@@ -8,6 +8,8 @@ ARG VITE_WIDGET_KEY
 ARG VITE_SPACE_ID
 ARG VITE_AUTOMATION_KEY
 ARG VITE_MCP_URL
+ARG SPECTACLES_KEY
+ARG SPECTACLES_URL
 RUN npm test && npm run build && npm run build:site
 
 FROM nginx:alpine
