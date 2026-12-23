@@ -1,7 +1,7 @@
 ---
 title: "How to add WebMCP to your website, step by step"
 summary: "Turn a form into a tool with two attributes, register JavaScript tools for everything else, then check and test them with WebMCP Inspector before you ship. Code you can copy, and the mistakes that trip up agents."
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 ## Before you start
@@ -138,6 +138,7 @@ Coding agents that drive a browser often don't look for WebMCP tools unless told
 - **Ship the export.** Copy the markup or snippet from the Build panel into your site. If you can't change the site's code, the Webfuse extension adds the tools without touching it.
 - **Show it.** Score gives you a Markdown report and a "WebMCP ready" badge for your README.
 - **Re-check after releases.** A redesign can rename a form field and quietly break a tool. Share an `/inspect/?url=` link with your team so anyone can check a page in one click.
+- **Watch it in production.** [Spectacles](https://spectacles.sh/), our other product, tests your tools on a schedule, records the calls agents make and alerts you when a tool breaks. It can also write tools from your site's search boxes and forms.
 - **Compare.** The [leaderboard](/sites/) shows how other sites' tools score and what they get wrong.
 
 ## Common mistakes
