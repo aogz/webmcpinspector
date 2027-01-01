@@ -164,6 +164,34 @@ export function primaryType(schema: JsonSchema | undefined): string {
   return "string";
 }
 
+// Many tools only give their example in words: Search the menu, e.g. "pizza".
+const QUOTED_EXAMPLE = /(?:\be\.g\.?,?|\bfor example,?|\bsuch as|\bexamples?:)\s*["'“‘`]([^"'“”‘’`\n]{1,80})["'”’`]/i;
+const SEARCH_NAME = /^(q|query|search|search_?(term|query|text)|keywords?)$/i;
+
+function describedExample(schema: JsonSchema): string | undefined {
+  const found = schema.description?.match(QUOTED_EXAMPLE)?.[1]?.trim();
+  return found && validate(found, schema).length === 0 ? found : undefined;
+}
+
+/**
+ * The arguments a tool opens with: only the required ones, because optional filters would narrow the result.
+ * A value nobody can guess stays empty for the user to fill in.
+ */
+export function startingArgs(schema: JsonSchema | undefined, depth = 0): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (!schema || depth > 6) return out;
+  for (const key of Array.isArray(schema.required) ? schema.required : []) {
+    const child = schema.properties?.[key];
+    if (!child) continue;
+    const nested = primaryType(child) === "object" && child.properties && child.default === undefined && !child.examples?.length;
+    let value = nested ? startingArgs(child, depth + 1) : exampleFor(child);
+    if (value === "" && SEARCH_NAME.test(key) && validate("test", child).length === 0) value = "test";
+    const empty = value === "" || value === null || value === undefined || (Array.isArray(value) && value.every((v) => v === "" || v === null));
+    if (!empty && !(nested && !Object.keys(value as object).length)) out[key] = value;
+  }
+  return out;
+}
+
 /** Builds a plausible value for a schema, so the argument editor never starts from a blank page. */
 export function exampleFor(schema: JsonSchema | undefined, depth = 0): unknown {
   if (!schema || depth > 6) return null;
@@ -195,7 +223,7 @@ export function exampleFor(schema: JsonSchema | undefined, depth = 0): unknown {
       if (schema.format === "time") return "12:00";
       if (schema.format === "email") return "user@example.com";
       if (schema.format === "uri" || schema.format === "url") return "https://example.com";
-      return "";
+      return describedExample(schema) ?? "";
   }
 }
 

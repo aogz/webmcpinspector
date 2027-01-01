@@ -28,6 +28,15 @@ const INJECTION =
 const CONSEQUENTIAL =
   /\b(buy|purchase|pay|payment|checkout|order|delete|remove|cancel|send|transfer|book|reserve|subscribe|unsubscribe|publish|post|apply|sign ?up|register|confirm|submit)\b/i;
 
+/**
+ * Whether a tool seems to change something for the user, such as placing an order or sending a form.
+ * Also reads snake_case names, which the score's own check doesn't, so that scores stay comparable.
+ */
+export function looksConsequential(tool: InspectedTool, form?: FormInfo): boolean {
+  const text = `${tool.name} ${tool.title ?? ""} ${tool.description}`.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ");
+  return CONSEQUENTIAL.test(text) || form?.method === "POST";
+}
+
 const WEIGHTS: Record<Severity, number> = { error: 12, warning: 4, info: 0 };
 
 function words(text: string): number {

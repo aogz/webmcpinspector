@@ -14,7 +14,8 @@ import {
   X,
 } from "lucide-react";
 import { DEFAULT_TIMEOUT_MS, store, useInspector } from "../app/store";
-import { validate } from "../shared/jsonSchema";
+import { startingArgs, validate } from "../shared/jsonSchema";
+import { looksConsequential } from "../shared/lint";
 import type { FormAttrUpdate, FormInfo, InspectedTool, PageSnapshot, RuntimeInfo } from "../shared/types";
 import ArgEditor from "./ArgEditor";
 import ResultView from "./ResultView";
@@ -66,11 +67,19 @@ function useRevealWhenOpened(open: boolean) {
   return ref;
 }
 
-function ToolCard({ tool }: { tool: InspectedTool }) {
+/** Fills in values up front, unless one click on Run could then order, book or send something on the real site. */
+function openingArgs(tool: InspectedTool, form: FormInfo | undefined): Record<string, unknown> {
+  const a = tool.annotations;
+  const safe = !a.consequentialHint && (a.readOnlyHint || !looksConsequential(tool, form));
+  return safe ? startingArgs(tool.inputSchema) : {};
+}
+
+function ToolCard({ tool, form }: { tool: InspectedTool; form?: FormInfo }) {
   const [open, setOpen] = useState(false);
   const ref = useRevealWhenOpened(open);
   const [view, setView] = useState<"run" | "input" | "output" | "raw">("run");
-  const [args, setArgs] = useState<Record<string, unknown>>({});
+  const [args, setArgs] = useState(() => openingArgs(tool, form));
+  const [prefilled] = useState(() => Object.keys(args).length > 0);
   const [timeout, setTimeoutMs] = useState(DEFAULT_TIMEOUT_MS);
   const calls = useInspector((s) => s.calls);
   const lastCall = calls.find((c) => c.toolName === tool.name);
@@ -118,6 +127,9 @@ function ToolCard({ tool }: { tool: InspectedTool }) {
                 <Notice tone="warn" icon={<AlertTriangle className="h-3.5 w-3.5" />}>
                   This tool says it has consequences. Running it here acts on the real site.
                 </Notice>
+              )}
+              {prefilled && !lastCall && (
+                <p className="text-[10px] text-faint">Example values are filled in. Press Run to try the tool, or change them first.</p>
               )}
               <ArgEditor schema={tool.inputSchema} value={args} onChange={setArgs} errors={errors} idPrefix={`arg-${tool.name}`} />
               <div className="flex items-center gap-2">
@@ -389,7 +401,7 @@ export default function ToolsPanel({ snapshot }: { snapshot: PageSnapshot | null
         <span className="inline-flex items-center gap-1"><Code2 className="h-3 w-3" /> Tools</span>
       </SectionTitle>
       {tools.length ? (
-        tools.map((tool) => <ToolCard key={`${tool.source}:${tool.name}`} tool={tool} />)
+        tools.map((tool) => <ToolCard key={`${tool.source}:${tool.name}`} tool={tool} form={snapshot.forms.find((f) => f.key === tool.formKey)} />)
       ) : (
         <p className="px-3 pb-2 text-xs text-faint">
           {snapshot.tools.length ? "No tool matches the filter." : "No tools yet. Make a form below into a tool, or add a script tool under Build."}

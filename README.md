@@ -65,7 +65,7 @@ Only the extension inside the page still uses the widget API (`webfuse.currentSe
 - **Filter** tools and forms by name or description.
 
 ### Running tools
-- **Argument editor** built from the schema, including nested objects, arrays, enums, booleans and date, email and URL fields. It also has a JSON mode and an **Example** button that fills every field from the schema.
+- **Argument editor** built from the schema, including nested objects, arrays, enums, booleans and date, email and URL fields. It also has a JSON mode and an **Example** button that fills every field from the schema. Opening a tool fills in its required values, unless the tool seems to change something (order, book, send).
 - **Validation:** arguments are checked against the input schema, and results against the output schema.
 - **Cancel and timeout:** **Cancel** aborts the tool's `signal`. The timeout is adjustable from 5 to 120 seconds.
 - **Warnings:** tools marked `consequentialHint` show a warning that the call acts on the real site.

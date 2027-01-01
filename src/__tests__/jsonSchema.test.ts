@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exampleFor, schemaProblems, validate } from "../shared/jsonSchema";
+import { exampleFor, schemaProblems, startingArgs, validate } from "../shared/jsonSchema";
 
 const schema = {
   type: "object",
@@ -49,5 +49,32 @@ describe("exampleFor", () => {
     const example = exampleFor(schema) as Record<string, unknown>;
     expect(example.seating).toBe("inside");
     expect(validate(example, schema)).toEqual([]);
+  });
+});
+
+describe("startingArgs", () => {
+  const text = (description: string, more = {}) => ({ type: "string", description, ...more });
+
+  it("fills only the required values, so optional filters don't narrow the result", () => {
+    const args = startingArgs(schema);
+    expect(Object.keys(args).sort()).toEqual(["date", "guests"]);
+    expect(validate(args, schema)).toEqual([]);
+  });
+
+  it("takes an example from the description when it fits the schema", () => {
+    const dish = (more = {}) => startingArgs({ type: "object", properties: { dish: text('The dish, e.g. "pizza".', more) }, required: ["dish"] });
+    expect(dish()).toEqual({ dish: "pizza" });
+    expect(dish({ pattern: "^[0-9]+$" })).toEqual({});
+  });
+
+  it("searches for something, and leaves what it can't guess empty", () => {
+    const properties = { query: text("What to look for"), orderId: text("The order"), ids: { type: "array", items: { type: "string" } } };
+    expect(startingArgs({ type: "object", properties, required: ["query", "orderId", "ids"] })).toEqual({ query: "test" });
+  });
+
+  it("goes into nested objects and survives odd schemas", () => {
+    const ask = { type: "object", properties: { query: text("The question"), topic: text("Optional") }, required: ["query"] };
+    expect(startingArgs({ type: "object", properties: { ask }, required: ["ask", "gone"] })).toEqual({ ask: { query: "test" } });
+    expect(startingArgs(undefined)).toEqual({});
   });
 });

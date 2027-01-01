@@ -97,6 +97,43 @@ describe("panels", () => {
   });
 });
 
+describe("opening a tool", () => {
+  const schema = { type: "object", properties: { query: { type: "string", description: 'For example "pizza"' }, sort: { enum: ["price"] } }, required: ["query"] };
+  const tool = (name: string, annotations = {}) =>
+    ({ name, description: "Does it.", inputSchema: schema, annotations, source: "imperative", schemaOrigin: "registry" }) as PageSnapshot["tools"][number];
+  const open = async (t: PageSnapshot["tools"][number]) => {
+    const page = { ...snapshot, tools: [t], forms: [] };
+    (store as unknown as { set: (p: object) => void }).set({ status: "live", extension: "ok", snapshot: page, calls: [] });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => root.render(createElement(ToolsPanel, { snapshot: page })));
+    await act(async () => (host.querySelector("[data-card] button") as HTMLElement).click());
+    return { host, close: () => act(async () => root.unmount()) };
+  };
+
+  it("fills in the required values, so Run works straight away", async () => {
+    const run = vi.spyOn(store, "execute").mockResolvedValue({} as never);
+    const { host, close } = await open(tool("search_menu"));
+    expect(host.textContent).toContain("Example values are filled in");
+    const button = Array.from(host.querySelectorAll("button")).filter((b) => b.textContent?.trim() === "Run").at(-1)!;
+    await act(async () => button.click());
+    expect(run.mock.calls[0]?.slice(0, 2)).toEqual(["search_menu", { query: "pizza" }]);
+    run.mockRestore();
+    await close();
+  });
+
+  it.each([
+    ["place_order", {}],
+    ["search_menu", { consequentialHint: true }],
+  ])("leaves %s %j empty, because running it could change something", async (name, annotations) => {
+    const { host, close } = await open(tool(name, annotations));
+    expect(host.textContent).not.toContain("Example values are filled in");
+    expect((host.querySelector('input[id$="-query"]') as HTMLInputElement).value).toBe("");
+    await close();
+  });
+});
+
 describe("app", () => {
   it("switches between every tab without crashing", async () => {
     const { default: App } = await import("../App");
